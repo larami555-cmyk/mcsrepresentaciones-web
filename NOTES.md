@@ -298,3 +298,10 @@ Rama `seo/auditoria-rendimiento`. Solo cambia la portada (`index.html`, y con el
 - **Imágenes de portada:** copias WebP ya reducidas en `images/portada/` (1,65 MB → 0,45 MB). Los originales de `images/` no se tocan porque los usan otras páginas, los correos y Open Graph. Foto nueva para la portada: guardar el original en `images/` y la copia WebP (máx. ~960 px de ancho, calidad 76) en `images/portada/`.
 - **Sin atributos `style`:** todo pasó a clases en el último `<style>` de la cabecera (prefijo `#root` para que mantengan la prioridad que tenía el atributo). El encuadre de cada foto de marca sigue saliendo de `pos`/`zoom` en `ql`: la app escribe una regla `.mcs-ph-<id>` por marca. No volver a usar `style:{…}` en la app; añadir una clase.
 - **Se deja como está:** direcciones terminadas en `.html`. Quitarlas obliga a redirigir todas las páginas ya indexadas y Google no lo premia.
+
+## Navidad 2026 (3 diciembre 2026)
+
+`navidad.js` (cargado con `defer` en `index.html`) solo actúa del 1 de diciembre al 7 de enero, hora de Madrid; el resto del año no hace nada.
+Pone la cabecera en oscuro (texto crema y dorado), tres estrellas colgando de ella a la izquierda (`images/navidad/estrellas.svg`), el cartel "Felices fiestas" / "Boas festas" sobre la foto principal, una estrella dorada junto al logo y una nevada suave (se desactiva si el visitante tiene reducidas las animaciones).
+La app vuelve a pintar la portada al arrancar, así que la decoración se repone con un MutationObserver.
+Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer></script>` de `index.html`. Para el año que viene: sirve tal cual.
