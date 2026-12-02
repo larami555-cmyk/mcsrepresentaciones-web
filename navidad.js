@@ -10,12 +10,17 @@
   var css = document.createElement("style");
   css.textContent =
     ".mcs-xmas-wrap{position:relative}" +
-    ".mcs-xmas-lights{position:absolute;left:0;right:0;top:0;height:70px;pointer-events:none;z-index:2}" +
-    ".mcs-xmas-lights circle{animation:mcsTw 2.6s ease-in-out infinite}" +
-    "@keyframes mcsTw{0%,100%{opacity:1}50%{opacity:.45}}" +
-    ".mcs-xmas-tag{position:absolute;right:16px;top:58px;z-index:3;background:rgba(18,18,18,.78);color:#E9D6B4;" +
-    "font-family:'Playfair Display',serif;font-style:italic;font-size:17px;padding:8px 16px;letter-spacing:.02em;" +
-    "border:1px solid rgba(197,168,128,.6);backdrop-filter:blur(2px)}" +
+    /* felicitación en lugar de la foto principal */
+    ".mcs-xmas-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;" +
+    "padding:5% 7% 0;background:radial-gradient(120% 80% at 50% 28%,#2A2119 0%,#17120E 55%,#0F0C09 100%);color:#F4ECDF}" +
+    ".mcs-xmas-card .mx-in{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}" +
+    ".mcs-xmas-card .mx-art{width:26%;max-width:130px;margin-bottom:4%}" +
+    ".mcs-xmas-card .mx-t1{font-family:'Playfair Display',serif;font-weight:500;line-height:1.12;font-size:clamp(29px,3.6vw,50px);max-width:15ch}" +
+    ".mcs-xmas-card .mx-rule{width:60px;height:1px;background:#C5A880;margin:4.5% 0 4%}" +
+    ".mcs-xmas-card .mx-t2{font-family:'Inter',sans-serif;font-weight:300;font-size:clamp(17px,1.65vw,22px);line-height:1.45;color:#D8CDBE;max-width:24ch}" +
+    ".mcs-xmas-card .mx-t2 b{font-weight:600;color:#D9BC8C;letter-spacing:.04em}" +
+    ".mcs-xmas-card .mx-t3{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(34px,4.1vw,58px);color:#D9BC8C;margin-top:3.5%}" +
+    "@media (min-width:1024px){.mcs-xmas-wrap-c{left:50%!important;right:auto!important;transform:translateX(-50%)}}" +
     ".mcs-xmas-star{display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:top}" +
     "#mcs-xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:40}" +
     /* cabecera oscura */
@@ -32,23 +37,8 @@
     /* estrellas colgantes de la cabecera, a la izquierda, sobre el titular */
     ".mcs-xmas-trees{display:block;pointer-events:none;background:url(/images/navidad/estrellas.svg) left top/contain no-repeat;" +
     "width:84px;height:126px;margin-bottom:10px}" +
-    "@media (min-width:1024px){.mcs-xmas-trees{width:150px;height:225px;margin-bottom:6px}}" +
-    "@media (prefers-reduced-motion:reduce){.mcs-xmas-lights circle{animation:none}}";
+    "@media (min-width:1024px){.mcs-xmas-trees{width:150px;height:225px;margin-bottom:6px}}";
   document.head.appendChild(css);
-
-  function lights(w) {
-    var n = Math.max(9, Math.round(w / 55)), pts = [], s = "";
-    for (var i = 0; i <= n; i++) {
-      var x = (i / n) * w, y = 14 + Math.sin((i / n) * Math.PI * 3) * 9 + (i % 2 ? 10 : 0);
-      pts.push(x.toFixed(1) + "," + y.toFixed(1));
-    }
-    var path = "M" + pts.join(" L");
-    for (var j = 1; j < n; j++) {
-      var p = pts[j].split(","), c = j % 3 === 0 ? "#FFF4D6" : "#F2C46B";
-      s += '<circle cx="' + p[0] + '" cy="' + (+p[1] + 7) + '" r="4.2" fill="' + c + '" style="animation-delay:' + ((j * 0.37) % 2.6).toFixed(2) + 's;filter:drop-shadow(0 0 5px ' + c + ')"/>';
-    }
-    return '<svg class="mcs-xmas-lights" viewBox="0 0 ' + w + ' 70" preserveAspectRatio="none"><path d="' + path + '" stroke="#2b2620" stroke-width="1.3" fill="none" opacity=".7"/>' + s + "</svg>";
-  }
 
   function colocar(sec, tr) {
     var h1 = sec.querySelector("h1"), host = h1 && h1.parentElement;
@@ -69,16 +59,47 @@
     }
   }
 
+  // que el texto no quede debajo de la tarjeta "7 marcas" que va sobre la foto
+  function encajar() {
+    var card = document.querySelector(".mcs-xmas-card"); if (!card) return;
+    var inn = card.querySelector(".mx-in"), box = card.parentElement, par = box.parentElement;
+    inn.style.transform = "";
+    var cTop = card.getBoundingClientRect().top, limite = card.getBoundingClientRect().bottom;
+    [].forEach.call(par.children, function (el) {
+      if (el === box) return;
+      var r = el.getBoundingClientRect();
+      if (r.height && r.top > cTop + 40 && r.top < limite) limite = r.top;
+    });
+    var disp = limite - cTop - 18, alto = inn.getBoundingClientRect().bottom - cTop;
+    if (alto > disp && disp > 80) inn.style.transform = "scale(" + Math.max(0.6, disp / alto).toFixed(3) + ")";
+  }
+
   function decorar() {
     var hero = document.querySelector('img[src*="foto-hero"]');
-    if (hero && !document.querySelector(".mcs-xmas-lights")) {
+    if (hero && !document.querySelector(".mcs-xmas-card")) {
       var box = hero.parentElement;
       if (getComputedStyle(box).position === "static") box.classList.add("mcs-xmas-wrap");
-      var tag = document.createElement("div");
-      tag.className = "mcs-xmas-tag";
-      tag.textContent = gl ? "Boas festas" : "Felices fiestas";
-      box.appendChild(tag);
+      var card = document.createElement("div");
+      card.className = "mcs-xmas-card";
+      card.setAttribute("role", "img");
+      card.setAttribute("aria-label", gl ? "Felicitación de Nadal de MCS Representaciones" : "Felicitación navideña de MCS Representaciones");
+      card.innerHTML = '<div class="mx-in">' +
+        '<svg class="mx-art" viewBox="0 0 120 110" aria-hidden="true" fill="none" stroke="#D9BC8C" stroke-width="1.6" stroke-linecap="round">' +
+        '<path d="M60 4l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6-5.8-3.5-5.8 3.5 1.6-6.6-5.1-4.4 6.7-.6z" fill="#D9BC8C" stroke="none"/>' +
+        '<path d="M52 32q8-8 16 0M44 46q16-12 32 0M36 60q24-15 48 0M28 74q32-18 64 0M20 88q40-21 80 0"/><path d="M60 92v12"/>' +
+        '<path d="M14 30v8M10 34h8M106 26v6M103 29h6M8 64v6M5 67h6M112 60v8M108 64h8" stroke-width="1.2"/></svg>' +
+        '<div class="mx-t1">' + (gl ? "O deseño tamén é unha forma de compartir." : "El diseño también es una forma de compartir.") + '</div>' +
+        '<div class="mx-rule"></div>' +
+        '<div class="mx-t2">' + (gl ? "Grazas por seguir creando espazos con <b>MCS</b>" : "Gracias por seguir creando espacios con <b>MCS</b>") + '</div>' +
+        '<div class="mx-t3">' + (gl ? "Boas festas" : "Felices fiestas") + '</div></div>';
+      box.appendChild(card);
     }
+    // centrar la tarjeta "7 marcas" bajo la felicitación
+    var fc = document.querySelector(".mcs-xmas-card");
+    if (fc) [].forEach.call(fc.parentElement.parentElement.children, function (el) {
+      if (el !== fc.parentElement && !el.classList.contains("mcs-xmas-wrap-c")) el.classList.add("mcs-xmas-wrap-c");
+    });
+    encajar();
     var cab = document.querySelector("header");
     if (cab && !cab.classList.contains("mcs-xmas-header")) cab.classList.add("mcs-xmas-header");
     var h1 = document.querySelector("h1"), sec = h1 && h1.closest("section");
@@ -123,7 +144,7 @@
     var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(decorar, 60); })
       .observe(document.body, { childList: true, subtree: true });
     nieve();
-    addEventListener("resize", function () { var h = document.querySelector("h1"), sec = h && h.closest("section"), tr = document.querySelector(".mcs-xmas-trees"); if (sec && tr) colocar(sec, tr); });
+    addEventListener("resize", function () { var h = document.querySelector("h1"), sec = h && h.closest("section"), tr = document.querySelector(".mcs-xmas-trees"); if (sec && tr) colocar(sec, tr); encajar(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

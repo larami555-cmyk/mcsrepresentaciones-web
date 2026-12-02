@@ -302,6 +302,6 @@ Rama `seo/auditoria-rendimiento`. Solo cambia la portada (`index.html`, y con el
 ## Navidad 2026 (3 diciembre 2026)
 
 `navidad.js` (cargado con `defer` en `index.html`) solo actúa del 1 de diciembre al 7 de enero, hora de Madrid; el resto del año no hace nada.
-Pone la cabecera en oscuro (texto crema y dorado), tres estrellas colgando de ella a la izquierda (`images/navidad/estrellas.svg`), el cartel "Felices fiestas" / "Boas festas" sobre la foto principal, una estrella dorada junto al logo y una nevada suave (se desactiva si el visitante tiene reducidas las animaciones).
+Pone la cabecera en oscuro (texto crema y dorado), tres estrellas colgando de ella a la izquierda (`images/navidad/estrellas.svg`), una felicitación en texto (negro, crema y dorado) encima de la foto principal con la tarjeta "7 marcas" centrada debajo (el texto se reduce solo si no cabe), una estrella dorada junto al logo y una nevada suave (se desactiva si el visitante tiene reducidas las animaciones).
 La app vuelve a pintar la portada al arrancar, así que la decoración se repone con un MutationObserver.
 Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer></script>` de `index.html`. Para el año que viene: sirve tal cual.
