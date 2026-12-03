@@ -100,6 +100,13 @@
       if (el !== fc.parentElement && !el.classList.contains("mcs-xmas-wrap-c")) el.classList.add("mcs-xmas-wrap-c");
     });
     encajar();
+    // foto navideña en "Quién soy"
+    var qs = document.querySelector('.mcs-quiensoy-photo img');
+    if (qs && qs.getAttribute("src").indexOf("mcarmen-navidad") < 0) {
+      qs.setAttribute("src", "/images/navidad/mcarmen-navidad.webp");
+      qs.removeAttribute("srcset");
+      qs.style.objectPosition = "50% 22%";
+    }
     var cab = document.querySelector("header");
     if (cab && !cab.classList.contains("mcs-xmas-header")) cab.classList.add("mcs-xmas-header");
     var h1 = document.querySelector("h1"), sec = h1 && h1.closest("section");
