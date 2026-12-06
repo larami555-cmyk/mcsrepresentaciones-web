@@ -101,8 +101,8 @@ BRANDS = [
         tag=("Descanso premium · Murcia", "Descanso premium · Murcia"),
         intro=("Soy la agente comercial de Essenzia Dormire para las tiendas de muebles y de descanso de A Coruña, Lugo, Ourense y Pontevedra.",
                "Son a axente comercial de Essenzia Dormire para as tendas de mobles e de descanso da Coruña, Lugo, Ourense e Pontevedra."),
-        p1=("Essenzia Dormire es un fabricante de descanso de Murcia: tecnología de descanso premium certificada.",
-            "Essenzia Dormire é un fabricante de descanso de Murcia: tecnoloxía de descanso premium certificada."),
+        p1=("Essenzia Dormire es un fabricante de descanso de Murcia: tecnología de descanso premium.",
+            "Essenzia Dormire é un fabricante de descanso de Murcia: tecnoloxía de descanso premium."),
         p2=("Trabajo con el Catálogo General, el catálogo Magnifique, el modelo Springcool 2.0 y la carta de Telas 2026.",
             "Traballo co Catálogo Xeral, o catálogo Magnifique, o modelo Springcool 2.0 e a carta de Teas 2026."),
         p3=("En <a href=\"/feria-habitat-2026.html\">Feria Hábitat València 2026</a> estuve con sus novedades; en esa página tienes fotos y vídeos del stand. Y si un cliente te pregunta por las arrugas de una funda, te servirá la <a href=\"/guia-tejidos-naturales.html\">guía de tejidos naturales</a>.",
@@ -186,6 +186,11 @@ main{padding:48px 0 40px}
 .section a.btn{color:#121212}
 .section a.btn.dark{color:#fff}
 .brandlogo{display:block;height:34px;width:auto;margin-bottom:14px}
+.section h3{font-family:'Inter',sans-serif;font-size:15.5px;font-weight:600;margin:18px 0 8px}
+.steps{margin:0 0 4px 20px;max-width:680px}
+.steps li{font-size:15.5px;line-height:1.65;color:#5A534D;margin-bottom:6px}
+.faq-i{margin-top:16px}
+.faq-i h3{margin:0 0 4px}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .gal img{display:block;width:100%;height:190px;object-fit:cover;background:#f1efe9;border-radius:2px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -217,6 +222,142 @@ footer a{color:#8A7F74}
   .cta{padding:24px 22px}
 }
 """
+
+
+# Textos ampliados (zona, cómo trabajamos, preguntas frecuentes). Revisados por MCarmen el 7/12/2026.
+# pasos: lista de (es, gl). faq: lista de (pregunta_es, respuesta_es, pregunta_gl, respuesta_gl).
+CIUDADES = ("A Coruña, Santiago, Ferrol, Lugo, Ourense, Vigo y Pontevedra",
+            "A Coruña, Santiago, Ferrol, Lugo, Ourense, Vigo e Pontevedra")
+CONDICIONES = ("Las condiciones para empezar (pedido mínimo, exposición) las acordamos con cada tienda.",
+               "As condicións para comezar (pedido mínimo, exposición) acordámolas con cada tenda.")
+
+
+def contacto(name, que_es, que_gl):
+    return (f"¿Cómo puedo vender {name} en mi tienda de Galicia?",
+            f"Escríbeme por WhatsApp al 619 620 363 y te visito con {que_es}. {CONDICIONES[0]}",
+            f"Como podo vender {name} na miña tenda de Galicia?",
+            f"Escríbeme por WhatsApp ao 619 620 363 e visítote {que_gl}. {CONDICIONES[1]}")
+
+
+EXTRA = {
+    "treku": dict(
+        pasos=[("Visita a tu tienda con los catálogos Living, Night, Systems y Contract y la tarifa (hogar o contract).",
+                "Visita á túa tenda cos catálogos Living, Night, Systems e Contract e a tarifa (fogar ou contract)."),
+               ("Alta en el configurador DecoTreku: presupuestos, pedidos y proyectos con los precios de tu tarifa.",
+                "Alta no configurador DecoTreku: orzamentos, pedidos e proxectos cos prezos da túa tarifa."),
+               ("Seguimiento de pedidos y novedades, como las de News 27. El plazo de entrega se confirma con cada pedido.",
+                "Seguimento de pedidos e novidades, como as de News 27. O prazo de entrega confírmase con cada pedido.")],
+        faq=[contacto("Treku", "los catálogos y la tarifa", "cos catálogos e a tarifa"),
+             ("¿Qué tarifas tiene Treku?", "Hay tarifa de hogar y tarifa de contract.",
+              "Que tarifas ten Treku?", "Hai tarifa de fogar e tarifa de contract."),
+             ("¿Qué es DecoTreku?", "El configurador online para tiendas distribuidoras: genera presupuestos, envía pedidos y guarda proyectos con tus precios.",
+              "Que é DecoTreku?", "O configurador en liña para tendas distribuidoras: xera orzamentos, envía pedidos e garda proxectos cos teus prezos."),
+             ("¿Treku trabaja proyectos de contract?", "Sí, tiene catálogo y tarifa de contract.",
+              "Treku traballa proxectos de contract?", "Si, ten catálogo e tarifa de contract."),
+             ("¿Dónde se fabrica Treku?", "En Zarautz (Gipuzkoa), desde 1947, y exporta a más de 50 países.",
+              "Onde se fabrica Treku?", "En Zarautz (Gipuzkoa), desde 1947, e exporta a máis de 50 países.")]),
+    "baixmoduls": dict(
+        pasos=[("Visita a tu tienda con los catálogos y tarifas de cada programa: Arko y Arko 360, ADN, Dormitorios, Armarios y Paneles Decorativos.",
+                "Visita á túa tenda cos catálogos e tarifas de cada programa: Arko e Arko 360, ADN, Dormitorios, Armarios e Paneis Decorativos."),
+               ("Para la exposición, el dosier de Arko 360 con 13 composiciones de módulos TV.",
+                "Para a exposición, o dosier de Arko 360 con 13 composicións de módulos TV."),
+               ("Acceso a la web de recursos de la marca: renders, fichas técnicas y materiales de apoyo a la venta. Plazo de entrega habitual: unos 35-40 días.",
+                "Acceso á web de recursos da marca: renders, fichas técnicas e materiais de apoio á venda. Prazo de entrega habitual: uns 35-40 días.")],
+        faq=[contacto("Baixmoduls", "catálogos y tarifas", "con catálogos e tarifas"),
+             ("¿Qué programas tiene Baixmoduls?", "Arko, Arko 360, ADN, Dormitorios, Armarios y Paneles Decorativos, cada uno con su catálogo y su tarifa.",
+              "Que programas ten Baixmoduls?", "Arko, Arko 360, ADN, Dormitorios, Armarios e Paneis Decorativos, cada un co seu catálogo e a súa tarifa."),
+             ("¿Qué es Arko 360?", "Un programa de módulos TV. Hay un dosier con 13 composiciones listas para enseñar en tienda.",
+              "Que é Arko 360?", "Un programa de módulos TV. Hai un dosier con 13 composicións listas para amosar na tenda."),
+             ("¿La marca da material para vender?", "Sí: renders, fichas técnicas y materiales de apoyo en su web de recursos.",
+              "A marca dá material para vender?", "Si: renders, fichas técnicas e materiais de apoio na súa web de recursos."),
+             ("¿Cuál es el plazo de entrega de Baixmoduls?", "Unos 35-40 días.",
+              "Cal é o prazo de entrega de Baixmoduls?", "Uns 35-40 días.")]),
+    "tobisa": dict(
+        pasos=[("Visita a tu tienda con el Catálogo General, el de Armarios y el catálogo OTA.",
+                "Visita á túa tenda co Catálogo Xeral, o de Armarios e o catálogo OTA."),
+               ("Te enseño la carta de acabados (Ranurado, Lux, Equal y Delinea), con frentes y tiradores a elegir.",
+                "Amósoche a carta de acabados (Ranurado, Lux, Equal e Delinea), con frentes e tiradores a escoller."),
+               ("Te acompaño en los primeros proyectos a medida. Cada proyecto se envía con varios renders y la especificación de sus elementos. Plazo de entrega habitual: 6-7 semanas.",
+                "Acompáñote nos primeiros proxectos á medida. Cada proxecto envíase con varios renders e a especificación dos seus elementos. Prazo de entrega habitual: 6-7 semanas.")],
+        faq=[contacto("Tobisa", "los catálogos", "cos catálogos"),
+             ("¿Tobisa fabrica a medida?", "Sí: salón, dormitorio, armario y vestidor, adaptados al espacio del cliente.",
+              "Tobisa fabrica á medida?", "Si: salón, dormitorio, armario e vestidor, adaptados ao espazo do cliente."),
+             ("¿Cómo se envía un proyecto a medida?", "Con varios renders y la especificación de cada elemento.",
+              "Como se envía un proxecto á medida?", "Con varios renders e a especificación de cada elemento."),
+             ("¿Qué acabados hay?", "Ranurado, Lux, Equal y Delinea, con frentes y tiradores a elegir.",
+              "Que acabados hai?", "Ranurado, Lux, Equal e Delinea, con frentes e tiradores a escoller."),
+             ("¿Cuál es el plazo de entrega de Tobisa?", "Entre 6 y 7 semanas.",
+              "Cal é o prazo de entrega de Tobisa?", "Entre 6 e 7 semanas.")]),
+    "essenzia": dict(
+        pasos=[("Visita a tu tienda con el Catálogo General, el catálogo Magnifique y la carta de Telas 2026.",
+                "Visita á túa tenda co Catálogo Xeral, o catálogo Magnifique e a carta de Teas 2026."),
+               ("Te presento el modelo Springcool 2.0 y las novedades de Feria Hábitat València 2026.",
+                "Preséntoche o modelo Springcool 2.0 e as novidades da Feira Hábitat València 2026."),
+               ("Para la venta al cliente final, la guía de tejidos naturales explica por qué se arrugan algunas fundas. El plazo de entrega depende del producto.",
+                "Para a venda ao cliente final, a guía de tecidos naturais explica por que se engurran algunhas fundas. O prazo de entrega depende do produto.")],
+        faq=[contacto("Essenzia Dormire", "los catálogos", "cos catálogos"),
+             ("¿Qué tipos de colchón tiene Essenzia Dormire?", "Muelles ensacados, espumaciones, viscoelástica y látex, con distintos niveles de firmeza.",
+              "Que tipos de colchón ten Essenzia Dormire?", "Molas ensacadas, espumacións, viscoelástica e látex, con distintos niveis de firmeza."),
+             ("¿Qué es Springcool 2.0?", "Un colchón de dos caras: una de tejido técnico frío y otra de tejido superstretch.",
+              "Que é Springcool 2.0?", "Un colchón de dúas caras: unha de tecido técnico frío e outra de tecido superstretch."),
+             ("¿Hay telas para elegir?", "Sí, la carta de Telas 2026.",
+              "Hai teas para escoller?", "Si, a carta de Teas 2026."),
+             ("¿Dónde se fabrica Essenzia Dormire?", "En Murcia, con tecnología de descanso premium.",
+              "Onde se fabrica Essenzia Dormire?", "En Murcia, con tecnoloxía de descanso premium.")]),
+    "sweetbedding": dict(
+        pasos=[("Visita a tu tienda con las tres colecciones (Látex, Heritage y Ergo), los somieres y las almohadas.",
+                "Visita á túa tenda coas tres coleccións (Látex, Heritage e Ergo), os somieres e as almofadas."),
+               ("Medidas disponibles: de 80 a 200 cm de ancho, en largos de 190 y 200 cm.",
+                "Medidas dispoñibles: de 80 a 200 cm de ancho, en longos de 190 e 200 cm."),
+               ("Somieres articulados de motor silencioso y bases tapizadas para completar la venta. El plazo de entrega depende del modelo.",
+                "Somieres articulados de motor silencioso e bases tapizadas para completar a venda. O prazo de entrega depende do modelo.")],
+        faq=[contacto("SweetBedding", "el catálogo", "co catálogo"),
+             ("¿Qué medidas hay?", "De 80 a 200 cm de ancho, en 190 y 200 cm de largo.",
+              "Que medidas hai?", "De 80 a 200 cm de ancho, en 190 e 200 cm de longo."),
+             ("¿Qué colecciones tiene SweetBedding?", "Látex, Heritage y Ergo. El detalle, modelo a modelo, está en la ficha de SweetBedding.",
+              "Que coleccións ten SweetBedding?", "Látex, Heritage e Ergo. O detalle, modelo a modelo, está na ficha de SweetBedding."),
+             ("¿Hay somieres a juego?", "Sí: articulados de motor silencioso y bases tapizadas, además de almohadas.",
+              "Hai somieres a xogo?", "Si: articulados de motor silencioso e bases tapizadas, ademais de almofadas."),
+             ("¿Dónde se fabrica SweetBedding?", "En Suiza, de forma artesanal.",
+              "Onde se fabrica SweetBedding?", "En Suíza, de forma artesanal.")]),
+    "mayor": dict(
+        ciudades=("Ourense, Vigo, Pontevedra y sus comarcas", "Ourense, Vigo, Pontevedra e as súas comarcas"),
+        pasos=[("Visita a tu tienda con el Catálogo General, el catálogo Aurum, el de Sofás Cama y la carta de Telas 2026.",
+                "Visita á túa tenda co Catálogo Xeral, o catálogo Aurum, o de Sofás Cama e a carta de Teas 2026."),
+               ("Programa Mayor Express 2026: entrega rápida de los modelos tal como aparecen en la fotografía, en esa tela y medida.",
+                "Programa Mayor Express 2026: entrega rápida dos modelos tal como aparecen na fotografía, nesa tea e medida."),
+               ("Para la línea Aurum, una guía de mantenimiento que entregas al cliente con el sofá. Plazo de entrega habitual: 35-40 días, salvo el producto Express.",
+                "Para a liña Aurum, unha guía de mantemento que entregas ao cliente co sofá. Prazo de entrega habitual: 35-40 días, agás o produto Express.")],
+        faq=[("¿Cómo puedo vender Tapizados Mayor en mi tienda?",
+               f"Si está en Ourense o Pontevedra, escríbeme por WhatsApp al 619 620 363 y te visito con los catálogos. {CONDICIONES[0]}",
+               "Como podo vender Tapizados Mayor na miña tenda?",
+               f"Se está en Ourense ou Pontevedra, escríbeme por WhatsApp ao 619 620 363 e visítote cos catálogos. {CONDICIONES[1]}"),
+             ("¿Qué tipos de sofá tiene Tapizados Mayor?", "Sofás relax, deslizantes al suelo y sofás cama italianos, además de composiciones modulares.",
+              "Que tipos de sofá ten Tapizados Mayor?", "Sofás relax, deslizantes ao chan e sofás cama italianos, ademais de composicións modulares."),
+             ("¿Qué es Mayor Express?", "Entrega rápida de los modelos tal como aparecen en la fotografía, en esa tela y medida.",
+              "Que é Mayor Express?", "Entrega rápida dos modelos tal como aparecen na fotografía, nesa tea e medida."),
+             ("¿Qué es la línea Aurum?", "Una línea de sofás sin mecanismos, pensada para el máximo confort. Incluye una guía de mantenimiento para el cliente final.",
+              "Que é a liña Aurum?", "Unha liña de sofás sen mecanismos, pensada para o máximo confort. Inclúe unha guía de mantemento para o cliente final."),
+             ("¿Cuál es el plazo de entrega de Tapizados Mayor?", "Entre 35 y 40 días, salvo el producto Express.",
+              "Cal é o prazo de entrega de Tapizados Mayor?", "Entre 35 e 40 días, agás o produto Express.")]),
+    "kingsofa": dict(
+        pasos=[("Visita a tu tienda con los modelos Venus, Heaven, Viena, Munich, Ares-Denver, Golden, Eden, Ankara, Nature, Atenea y Perseo, las butacas y la carta de telas.",
+                "Visita á túa tenda cos modelos Venus, Heaven, Viena, Munich, Ares-Denver, Golden, Eden, Ankara, Nature, Atenea e Perseo, as butacas e a carta de teas."),
+               ("Catálogos de carro (pata alta y al suelo) y documentación del sistema Cardio System.",
+                "Catálogos de carro (pata alta e ao chan) e documentación do sistema Cardio System."),
+               ("Ayuda para elegir qué modelos exponer. Plazo de entrega habitual: unos 35 días.",
+                "Axuda para escoller que modelos expor. Prazo de entrega habitual: uns 35 días.")],
+        faq=[contacto("KingSofá", "los catálogos", "cos catálogos"),
+             ("¿Qué tipos de sofá tiene KingSofá?", "Sofás relax eléctricos, deslizantes y sillones relax, además de butacas.",
+              "Que tipos de sofá ten KingSofá?", "Sofás relax eléctricos e deslizantes, butacas relax e outras butacas."),
+             ("¿Qué es Cardio System?", "Un sistema que eleva la piecera mucho más de lo habitual.",
+              "Que é Cardio System?", "Un sistema que eleva o reposapés moito máis do habitual."),
+             ("¿Hay versión de carro?", "Sí, con catálogos de pata alta y al suelo.",
+              "Hai versión de carro?", "Si, con catálogos de pata alta e ao chan."),
+             ("¿Cuál es el plazo de entrega de KingSofá?", "Unos 35 días.",
+              "Cal é o prazo de entrega de KingSofá?", "Uns 35 días.")]),
+}
+
 
 ARTICLES = [
     ("normativa-mueble.html", "Normativa del mueble 2026-2030: residuos, ecodiseño y químicos", "Normativa do moble 2026-2030: residuos, ecodeseño e químicos"),
@@ -283,6 +424,12 @@ def page(b):
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Marcas", "item": SITE + "/#marcas"},
             {"@type": "ListItem", "position": 3, "name": f"{name} en Galicia", "item": url}]}]}
+    ex = EXTRA[b["id"]]
+    ld["@graph"].append({"@type": "FAQPage", "@id": url + "#preguntas", "inLanguage": "es", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r, _, _ in ex["faq"]]})
+    ciu_es, ciu_gl = ex.get("ciudades", CIUDADES)
+    pasos = "".join(f'      {bi("li", es_, gl_)}\n' for es_, gl_ in ex["pasos"])
+    faq = "".join(f'    <div class="faq-i">\n      {bi("h3", q_es, q_gl)}\n      {bi("p", r_es, r_gl)}\n    </div>\n' for q_es, r_es, q_gl, r_gl in ex["faq"])
     if b["folder"] or b.get("catalogs"):
         main_btn = f'<a class="btn dark" href="/#marca-{b["id"]}" data-gl="Catálogos de {e(name)}">Catálogos de {e(name)}</a>'
     else:  # marca sin catálogos en la portada: el botón lleva a su ficha
@@ -361,7 +508,15 @@ def page(b):
         f"Chámome MCarmen Sánchez e son axente comercial multicarteira de moble, descanso e tapizado. Levo {name} {prov_gl} e traballo unicamente con tendas e profesionais.")}
     {bi("p", f"Trabajo cliente a cliente y en persona: veo tu exposición, comentamos qué hueco tiene {name} en ella y te dejo catálogos y tarifas actualizadas. Si hay una incidencia, tienes un número y una cara.",
         f"Traballo cliente a cliente e en persoa: vexo a túa exposición, comentamos que oco ten {name} nela e déixoche catálogos e tarifas actualizadas. Se hai unha incidencia, tes un número e unha cara.")}
+    {bi("p", f"Visito tiendas de {ciu_es}.", f"Visito tendas de {ciu_gl}.")}
+    {bi("h3", "Cómo trabajamos", "Como traballamos")}
+    <ol class="steps">
+{pasos}    </ol>
   </section>
+
+  <section class="section faq" id="preguntas">
+    {bi("h2", f"Preguntas frecuentes sobre {name}", f"Preguntas frecuentes sobre {name}")}
+{faq}  </section>
 
   <div class="cta">
     {bi("div", f"¿Quieres {name} en tu tienda?", f"Queres {name} na túa tenda?", "eyebrow")}

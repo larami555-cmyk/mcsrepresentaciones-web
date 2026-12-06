@@ -314,3 +314,10 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 - `Brand` con `logo` en el JSON-LD de las páginas de marca; logotipo de marca con `width/height`. Catálogo con `CollectionPage` + `BreadcrumbList`.
 - `tapizados-mayor-galicia.html` tenía hreflang duplicado porque se subió una copia ya compilada: tras probar `node scripts/build-static.mjs` en local, no subir los cambios que deja en los `.html`, `sitemap.xml` ni `gl/`.
 - Pendiente (necesita textos de MCarmen): páginas de marca más largas (colecciones, preguntas frecuentes con `FAQPage`, tiendas que ya la trabajan), mencionar Santiago/Vigo/Ferrol, más fotos de SweetBedding.
+
+## Textos ampliados de las páginas de marca (7 diciembre 2026)
+
+- Cada página de marca suma ciudades que visito, "Cómo trabajamos" (3 pasos) y "Preguntas frecuentes sobre {marca}" (5 preguntas, también como `FAQPage` en el JSON-LD). Textos ES/GL en `EXTRA` dentro de `scripts/build_brand_pages.py`, revisados por MCarmen el 7/12/2026 (borrador en Claude Docs "Textos ampliados de las páginas de marca").
+- Datos confirmados por MCarmen: condiciones (pedido mínimo, exposición) se acuerdan con cada tienda; plazos Treku por pedido, Baixmoduls 35-40 días, Tobisa 6-7 semanas, Essenzia y SweetBedding según producto, Mayor 35-40 días (salvo Express), KingSofá ~35 días. Tapizados Mayor solo Ourense y Pontevedra (en A Coruña y Lugo hay otro representante). SweetBedding: ya se pueden nombrar las colecciones Látex, Heritage y Ergo.
+- Essenzia: quitado "certificada" (no hay certificación concreta que citar), también en la tarjeta de la portada (`ql` en `index.html`).
+- Si cambia un plazo o una condición: editar `EXTRA` y volver a ejecutar el script.
