@@ -3,6 +3,11 @@
   command = "npm install && node scripts/build-static.mjs"
   functions = "netlify/functions"
 
+# Netlify no debe reescribir los enlaces .html a direcciones sin .html: así los enlaces
+# coinciden con canonical, hreflang y sitemap (evita contenido duplicado).
+[build.processing.html]
+  pretty_urls = false
+
 [functions]
   node_bundler = "esbuild"
 

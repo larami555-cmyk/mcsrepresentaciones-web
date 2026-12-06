@@ -5,5 +5,31 @@
 /suscribete    /suscribirse.html   301
 /suscribirse-feria   /suscribirse-feria.html   200
 /catalogo   /catalogo.html   301!
+# URL única con .html (la que usan canonical, hreflang y sitemap): la dirección sin .html redirige con 301
+/treku-galicia   /treku-galicia.html   301!
+/baixmoduls-galicia   /baixmoduls-galicia.html   301!
+/tobisa-galicia   /tobisa-galicia.html   301!
+/essenzia-dormire-galicia   /essenzia-dormire-galicia.html   301!
+/sweetbedding-galicia   /sweetbedding-galicia.html   301!
+/tapizados-mayor-galicia   /tapizados-mayor-galicia.html   301!
+/kingsofa-galicia   /kingsofa-galicia.html   301!
+/normativa-mueble   /normativa-mueble.html   301!
+/guia-tejidos-naturales   /guia-tejidos-naturales.html   301!
+/novedad-sweetbedding   /novedad-sweetbedding.html   301!
+/feria-habitat-2026   /feria-habitat-2026.html   301!
+/balance-feria-habitat-2026   /balance-feria-habitat-2026.html   301!
+/gl/treku-galicia   /gl/treku-galicia.html   301!
+/gl/baixmoduls-galicia   /gl/baixmoduls-galicia.html   301!
+/gl/tobisa-galicia   /gl/tobisa-galicia.html   301!
+/gl/essenzia-dormire-galicia   /gl/essenzia-dormire-galicia.html   301!
+/gl/sweetbedding-galicia   /gl/sweetbedding-galicia.html   301!
+/gl/tapizados-mayor-galicia   /gl/tapizados-mayor-galicia.html   301!
+/gl/kingsofa-galicia   /gl/kingsofa-galicia.html   301!
+/gl/normativa-mueble   /gl/normativa-mueble.html   301!
+/gl/guia-tejidos-naturales   /gl/guia-tejidos-naturales.html   301!
+/gl/novedad-sweetbedding   /gl/novedad-sweetbedding.html   301!
+/gl/feria-habitat-2026   /gl/feria-habitat-2026.html   301!
+/gl/balance-feria-habitat-2026   /gl/balance-feria-habitat-2026.html   301!
+/gl/catalogo   /gl/catalogo.html   301!
 # Versión en gallego: lo que no exista dentro de /gl/ (imágenes, fuentes, páginas sin traducir) se sirve desde la raíz
 /gl/*   /:splat   200

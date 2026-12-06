@@ -259,8 +259,8 @@ def gallery(b):
 def page(b):
     name, (cat_es, cat_gl) = b["name"], b["cat"]
     url = f"{SITE}/{b['slug']}.html"
-    title_es = f"{name} en Galicia: {cat_es} para tiendas | MCS Representaciones"
-    title_gl = f"{name} en Galicia: {cat_gl} para tendas | MCS Representaciones"
+    title_es = f"{name} en Galicia: {cat_es} | MCS"
+    title_gl = f"{name} en Galicia: {cat_gl} | MCS"
     # Zona: por defecto las cuatro provincias; una marca puede limitarla con zona=(es, gl).
     zona = b.get("zona")
     z_es, z_gl = zona if zona else ("A Coruña, Lugo, Ourense y Pontevedra", "da Coruña, Lugo, Ourense e Pontevedra")
@@ -270,14 +270,14 @@ def page(b):
     prov_gl = f"nas provincias de {zona[1]}" if zona else "nas catro provincias galegas"
     donde_es = f"en {zona[0].replace(' y ', ' o ')}" if zona else "en Galicia"
     donde_gl = f"en {zona[1].replace(' e ', ' ou ')}" if zona else "en Galicia"
-    desc = f"Agente comercial de {name} en Galicia. {cat_es[0].upper() + cat_es[1:]} para tiendas de {z_es}: catálogos, tarifas y visita en tu exposición."
-    desc_gl = f"Axente comercial de {name} en Galicia. {cat_gl[0].upper() + cat_gl[1:]} para tendas {z_gl}: catálogos, tarifas e visita na túa exposición."
+    desc = f"Agente comercial de {name} en Galicia. {cat_es[0].upper() + cat_es[1:]} para tiendas de {z_es}: catálogos, tarifas y visitas."
+    desc_gl = f"Axente comercial de {name} en Galicia. {cat_gl[0].upper() + cat_gl[1:]} para tendas {z_gl}: catálogos, tarifas e visitas."
     pw, ph = img_size(os.path.join(ROOT, b["photo"]))
     wa_es = WA + urllib.parse.quote(f"Hola MCarmen, tengo una tienda {donde_es} y me interesa {name}.")
     wa_gl_text = f"Ola MCarmen, teño unha tenda {donde_gl} e interésame {name}."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": title_es.split(" | ")[0], "description": desc, "inLanguage": "es",
-         "isPartOf": {"@id": SITE + "/#web"}, "about": {"@type": "Brand", "name": name, "url": b["web"]},
+         "isPartOf": {"@id": SITE + "/#web"}, "about": dict({"@type": "Brand", "name": name, "url": b["web"]}, **({"logo": SITE + "/" + b["logo"]} if b["logo"] else {})),
          "provider": {"@id": SITE + "/#negocio"}, "primaryImageOfPage": SITE + "/" + b["photo"]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE + "/"},
@@ -289,7 +289,8 @@ def page(b):
         main_btn = f'<a class="btn dark" href="/novedad-sweetbedding.html" data-gl="Ver as coleccións">Ver las colecciones</a>'
     others = "".join(f'      <li><a href="/{o["slug"]}.html">{e(o["name"])}</a></li>\n' for o in BRANDS if o is not b)
     rel = "".join(f'      <li><a href="/{u}" data-gl="{e(gl)}">{e(es)}</a></li>\n' for u, es, gl in ARTICLES)
-    logo = f'    <img class="brandlogo" src="./{b["logo"]}" alt="Logotipo de {e(name)}" loading="lazy">\n' if b["logo"] else ""
+    lw, lh = img_size(os.path.join(ROOT, b["logo"])) if b["logo"] else (0, 0)
+    logo = f'    <img class="brandlogo" src="./{b["logo"]}" alt="Logotipo de {e(name)}" width="{lw}" height="{lh}" loading="lazy">\n' if b["logo"] else ""
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
