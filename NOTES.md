@@ -305,3 +305,12 @@ Rama `seo/auditoria-rendimiento`. Solo cambia la portada (`index.html`, y con el
 Cambia la foto de "Quién soy" por `images/navidad/mcarmen-navidad.webp`. Pone la cabecera en oscuro (texto crema y dorado), tres estrellas colgando de ella a la izquierda (`images/navidad/estrellas.svg`), una felicitación en texto (negro, crema y dorado) encima de la foto principal con la tarjeta "7 marcas" centrada debajo (el texto se reduce solo si no cabe), una estrella dorada junto al logo y una nevada suave (se desactiva si el visitante tiene reducidas las animaciones).
 La app vuelve a pintar la portada al arrancar, así que la decoración se repone con un MutationObserver.
 Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer></script>` de `index.html`. Para el año que viene: sirve tal cual.
+
+## Segunda tanda SEO (6 diciembre 2026)
+
+- **URL única con `.html`:** Netlify reescribía al publicar los enlaces `x.html` a `x` (post-procesado "Pretty URLs"), y las dos direcciones daban 200 (contenido duplicado frente al canonical `.html`). Desactivado en `netlify.toml` (`[build.processing.html] pretty_urls = false`) y 301 de `/x` y `/gl/x` a `.html` en `_redirects` (antes de la regla `/gl/*`). Página nueva indexable: añadir también su 301.
+- **Títulos ≤ 60 caracteres:** páginas de marca con formato `Marca en Galicia: categoría | MCS` (en `build_brand_pages.py`); artículos y catálogo acortados (también su `document.title` gallego, que usa `build-static.mjs`).
+- Descripciones de marca terminadas en "catálogos, tarifas y visitas" (≤ 160). Descripciones de normativa y SweetBedding ampliadas.
+- `Brand` con `logo` en el JSON-LD de las páginas de marca; logotipo de marca con `width/height`. Catálogo con `CollectionPage` + `BreadcrumbList`.
+- `tapizados-mayor-galicia.html` tenía hreflang duplicado porque se subió una copia ya compilada: tras probar `node scripts/build-static.mjs` en local, no subir los cambios que deja en los `.html`, `sitemap.xml` ni `gl/`.
+- Pendiente (necesita textos de MCarmen): páginas de marca más largas (colecciones, preguntas frecuentes con `FAQPage`, tiendas que ya la trabajan), mencionar Santiago/Vigo/Ferrol, más fotos de SweetBedding.
