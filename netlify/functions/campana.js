@@ -14,6 +14,12 @@ const CAMPANAS = {
     subject: 'Gracias por hacer de esta feria un éxito',
     previewText: 'Balance muy positivo de Feria Hábitat València 2026. Gracias por vuestra asistencia e implicación.',
     file: '/email/balance-feria.html'
+  },
+  'agenda-ferias-2027': {
+    name: 'Agenda de ferias del mueble 2027',
+    subject: 'Ferias del mueble 2027: apunta las fechas',
+    previewText: 'Milán, Yecla y Hábitat València: las tres citas del año para tu tienda.',
+    file: '/email/agenda-ferias-2027.html'
   }
 };
 const SENDER = { name: 'MCS Representaciones', email: 'novedades@mcsrepresentaciones.es' };

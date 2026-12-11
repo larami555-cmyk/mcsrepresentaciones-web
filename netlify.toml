@@ -67,6 +67,11 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
+  for = "/enviar-campana-agenda.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
   for = "/suscripcion-confirmada.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
