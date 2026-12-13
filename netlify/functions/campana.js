@@ -24,7 +24,7 @@ const CAMPANAS = {
   'bidea-treku': {
     name: 'Reportaje Bidea de Treku',
     subject: 'Bidea de Treku: librerías y aparadores con personalidad propia',
-    previewText: 'Personalización guiada, cristal fumé y tiradores de cuero o metal. Descubre la nueva colección.',
+    previewText: 'Descubre la nueva colección Bidea y apunta las ferias de 2027: Intergift, Milán, Yecla y Hábitat València.',
     file: '/email/bidea-treku.html'
   }
 };
