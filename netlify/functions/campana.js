@@ -20,6 +20,12 @@ const CAMPANAS = {
     subject: 'Ferias del mueble 2027: apunta las fechas',
     previewText: 'Milán, Yecla y Hábitat València: las tres citas del año para tu tienda.',
     file: '/email/agenda-ferias-2027.html'
+  },
+  'bidea-treku': {
+    name: 'Reportaje Bidea de Treku',
+    subject: 'Bidea de Treku: librerías y aparadores con personalidad propia',
+    previewText: 'Personalización guiada, cristal fumé y tiradores de cuero o metal. Descubre la nueva colección.',
+    file: '/email/bidea-treku.html'
   }
 };
 const SENDER = { name: 'MCS Representaciones', email: 'novedades@mcsrepresentaciones.es' };

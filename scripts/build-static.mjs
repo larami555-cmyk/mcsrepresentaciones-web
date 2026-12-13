@@ -135,6 +135,7 @@ const GL_PAGES = [
   "normativa-mueble.html", "guia-tejidos-naturales.html", "novedad-sweetbedding.html",
   "feria-habitat-2026.html", "balance-feria-habitat-2026.html",
   "agenda-ferias-2027.html",
+  "bidea-treku.html",
 ];
 const GL_INDEX = {
   title: "Axente comercial de mobles en Galicia: MCS Representaciones",
