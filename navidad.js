@@ -103,7 +103,7 @@
     // foto navideña en "Quién soy"
     var qs = document.querySelector('.mcs-quiensoy-photo img');
     if (qs && qs.getAttribute("src").indexOf("mcarmen-navidad") < 0) {
-      qs.setAttribute("src", "/images/navidad/mcarmen-navidad.webp");
+      qs.setAttribute("src", "/images/navidad/mcarmen-navidad.webp?v=2");
       qs.removeAttribute("srcset");
       qs.style.objectPosition = "50% 22%";
     }
