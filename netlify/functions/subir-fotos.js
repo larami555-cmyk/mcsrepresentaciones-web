@@ -77,6 +77,18 @@ exports.handler = async (event) => {
     const commitData = await commitRes.json();
     const baseTreeSha = commitData.tree.sha;
 
+    // 2b. Huella (SHA de git) de lo que ya hay publicado en esta marca, para no subir repetidos
+    const gitSha = (buf) => crypto.createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex');
+    const yaSubidos = new Set();
+    const fullTreeRes = await fetch(`${GITHUB_API}/repos/${OWNER}/${REPO}/git/trees/${baseTreeSha}?recursive=1`, { headers: ghHeaders });
+    if (fullTreeRes.ok) {
+      const prefijos = [`images/catalogo/${marca}/`, marca === 'feria' ? 'documentos/feria/' : null].filter(Boolean);
+      for (const t of (await fullTreeRes.json()).tree || []) {
+        if (t.type === 'blob' && prefijos.some((p) => t.path.startsWith(p))) yaSubidos.add(t.sha);
+      }
+    }
+    const repetidas = [];
+
     // 3. Un blob de imagen + un blob de ficha (.md) por cada foto
     const treeItems = [];
     const timestamp = Date.now();
@@ -92,6 +104,11 @@ exports.handler = async (event) => {
       const imgPath = esDoc ? `documentos/feria/${baseName}.${safeExt}` : `images/catalogo/${marca}/${baseName}.${safeExt}`;
       const nombre = String(f.name || '').replace(/\.[^.]+$/, '').replace(/["\n\r\\]/g, ' ').slice(0, 120);
       const mdPath = `content/catalogo/${marca}/${baseName}.md`;
+
+      // Si el archivo es idéntico a uno ya publicado (o repetido en esta misma subida), se salta
+      const huella = gitSha(Buffer.from(String(f.base64 || ''), 'base64'));
+      if (yaSubidos.has(huella)) { repetidas.push(String(f.name || '').slice(0, 120)); continue; }
+      yaSubidos.add(huella);
 
       const imgBlobRes = await fetch(`${GITHUB_API}/repos/${OWNER}/${REPO}/git/blobs`, {
         method: 'POST',
@@ -126,6 +143,11 @@ exports.handler = async (event) => {
       treeItems.push({ path: `content/catalogo/${marca}/${notaName}.md`, mode: '100644', type: 'blob', sha: (await notaRes.json()).sha });
     }
 
+    const subidas = files.length - repetidas.length;
+    if (treeItems.length === 0) {
+      return jsonResponse(200, { ok: true, subidas: 0, repetidas, comentario: false });
+    }
+
     // 4. Árbol nuevo
     const treeRes = await fetch(`${GITHUB_API}/repos/${OWNER}/${REPO}/git/trees`, {
       method: 'POST',
@@ -140,7 +162,7 @@ exports.handler = async (event) => {
       method: 'POST',
       headers: ghHeaders,
       body: JSON.stringify({
-        message: `Subida de ${files.length} archivo(s)${texto ? ' + comentario' : ''} a ${marca} vía panel de fotos`,
+        message: `Subida de ${subidas} archivo(s)${texto ? ' + comentario' : ''} a ${marca} vía panel de fotos`,
         tree: treeData.sha,
         parents: [latestCommitSha]
       })
@@ -156,7 +178,7 @@ exports.handler = async (event) => {
     });
     if (!updateRefRes.ok) throw new Error('Error actualizando la rama: ' + (await updateRefRes.text()));
 
-    return jsonResponse(200, { ok: true, subidas: files.length, comentario: !!texto });
+    return jsonResponse(200, { ok: true, subidas, repetidas, comentario: !!texto });
   } catch (err) {
     return jsonResponse(500, { error: err.message });
   }

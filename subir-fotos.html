@@ -295,6 +295,7 @@ uploadBtn.addEventListener('click', async () => {
     if (batches.length === 0) batches.push([]); // solo comentario
 
     let subidas = 0;
+    const repetidas = [];
     for (let b = 0; b < batches.length; b++) {
       const batch = batches[b];
       const files = await Promise.all(batch.map(async (f) => ({
@@ -311,23 +312,27 @@ uploadBtn.addEventListener('click', async () => {
         });
         data = await res.json().catch(() => ({}));
       } catch (netErr) {
-        throw new Error(`Fallo de red en la tanda ${b + 1} (foto ${subidas + 1} a ${subidas + batch.length}). Ya se subieron ${subidas} fotos correctamente. Vuelve a intentarlo con las fotos restantes.`);
+        throw new Error(`Fallo de red en la tanda ${b + 1} (foto ${subidas + 1} a ${subidas + batch.length}). Ya se subieron ${subidas} fotos correctamente. Puedes volver a intentarlo con todas: las que ya estén subidas no se repetirán.`);
       }
 
       if (!res.ok) {
         if (res.status === 401) { try { localStorage.removeItem('mcsFotosPass'); } catch (x) {} passEl.value = ''; pintarPass(); }
         const detalle = data.error || `código ${res.status} (probablemente tardó demasiado)`;
-        throw new Error(`Error en la tanda ${b + 1} (foto ${subidas + 1} a ${subidas + batch.length}): ${detalle}. Ya se subieron ${subidas} fotos correctamente. Quita las fotos ya subidas y reintenta con el resto.`);
+        throw new Error(`Error en la tanda ${b + 1} (foto ${subidas + 1} a ${subidas + batch.length}): ${detalle}. Ya se subieron ${subidas} fotos correctamente. Puedes volver a intentarlo con todas: las que ya estén subidas no se repetirán.`);
       }
 
       subidas += data.subidas;
+      if (Array.isArray(data.repetidas)) repetidas.push(...data.repetidas);
       barFill.style.width = Math.round(((b + 1) / batches.length) * 100) + '%';
       setStatus(`Subidas ${subidas} de ${selectedFiles.length}…`, '');
     }
 
     try { localStorage.setItem('mcsFotosPass', password); } catch (x) {}
     pintarPass();
-    setStatus(`✓ Publicado: ${subidas} archivo(s)${texto ? ' y el comentario' : ''}.\nSe verá en la web en 1–2 minutos.`, 'ok');
+    const avisoRep = repetidas.length ? `\n${repetidas.length} ya estaba(n) en la web y no se ha(n) vuelto a subir: ${repetidas.join(', ')}.` : '';
+    setStatus(subidas || texto
+      ? `✓ Publicado: ${subidas} archivo(s)${texto ? ' y el comentario' : ''}.\nSe verá en la web en 1–2 minutos.${avisoRep}`
+      : `No se ha subido nada nuevo: ${repetidas.length === 1 ? 'ese archivo ya estaba' : 'esos archivos ya estaban'} en la web.${avisoRep}`, 'ok');
     textoEl.value = '';
     selectedFiles = [];
     renderPreview();
