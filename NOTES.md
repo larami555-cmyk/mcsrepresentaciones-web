@@ -325,3 +325,4 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 - **Logo de cabecera:** `logo-mcs-cabecera.webp` (transparente) y `logo-mcs-cabecera-claro.webp` para la cabecera oscura de Navidad.
 - **Menú:** por debajo de 1280 px se usa el desplegable.
 - **Fotos ligeras:** el build genera copias WebP en `/images/mini/` con `sharp`; no se suben al repositorio.
+- **Test «¿Qué marca encaja en tu tienda?»:** sección `#test-marca` de la portada, antes de Marcas, con botón en el hero. Inicio en `index.html` (`mcsTest`), preguntas, puntuación y WhatsApp en `test-marca.js` (ES y GL). No cambiar preguntas ni puntuaciones sin que lo pida MCarmen.

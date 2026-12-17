@@ -58,7 +58,7 @@ async function renderApp(src, lang) {
   const root = dom.window.document.getElementById("root");
   const first = root.firstElementChild;
   const h1 = root.querySelector("h1")?.textContent.trim();
-  const ids = ["inicio", "quien-soy", "marcas", "servicios", "novedades", "contacto"].filter((i) => !root.querySelector("#" + i));
+  const ids = ["inicio", "quien-soy", "test-marca", "marcas", "servicios", "novedades", "contacto"].filter((i) => !root.querySelector("#" + i));
   if (errors.length) throw new Error("index.html: error al pintar: " + errors[0]);
   if (!first || !h1 || ids.length) throw new Error(`index.html: el pintado salió incompleto (h1: ${h1}; faltan: ${ids.join(", ")})`);
 
