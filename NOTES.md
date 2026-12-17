@@ -314,3 +314,15 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 - `Brand` con `logo` en el JSON-LD de las páginas de marca; logotipo de marca con `width/height`. Catálogo con `CollectionPage` + `BreadcrumbList`.
 - `tapizados-mayor-galicia.html` tenía hreflang duplicado porque se subió una copia ya compilada: tras probar `node scripts/build-static.mjs` en local, no subir los cambios que deja en los `.html`, `sitemap.xml` ni `gl/`.
 - Pendiente (necesita textos de MCarmen): páginas de marca más largas (colecciones, preguntas frecuentes con `FAQPage`, tiendas que ya la trabajan), mencionar Santiago/Vigo/Ferrol, más fotos de SweetBedding.
+
+## Correcciones del 17/12/2026
+
+- **Textos en singular:** MCarmen trabaja sola. Escribir siempre en primera persona del singular ("te ayudo", "represento", "escríbeme"), también en gallego y en los textos legales.
+- **SweetBedding es un fabricante suizo.** Fórmula aprobada por MCarmen: "fabricantes nacionales y SweetBedding suizo".
+- **Feria Hábitat 2026 cerrada:** `feria-habitat-2026.html` y `suscribirse-feria.html` borradas; `_redirects` lleva a `balance-feria-habitat-2026.html` y a `suscribirse.html`. Las fotos siguen en `content/catalogo/feria/`.
+- **Novedades con fecha:** cada entrada de `mcsNovedades` lleva `dia:"AAAA-MM-DD"` (obligatorio). Orden: la más reciente primero.
+- **Idioma:** lo decide la dirección (`/gl/` = gallego; el resto, castellano). `localStorage.mcsLang` solo lo usan las páginas de suscripción. El build traduce también los datos estructurados (migas de pan).
+- **Logo de cabecera:** `logo-mcs-cabecera.webp` (transparente) y `logo-mcs-cabecera-claro.webp` para la cabecera oscura de Navidad.
+- **Menú:** por debajo de 1280 px se usa el desplegable.
+- **Fotos ligeras:** el build genera copias WebP en `/images/mini/` con `sharp`; no se suben al repositorio.
+- **Test «¿Qué marca encaja en tu tienda?»:** sección `#test-marca` de la portada, antes de Marcas, con botón en el hero. Inicio en `index.html` (`mcsTest`), preguntas, puntuación y WhatsApp en `test-marca.js` (ES y GL). No cambiar preguntas ni puntuaciones sin que lo pida MCarmen.

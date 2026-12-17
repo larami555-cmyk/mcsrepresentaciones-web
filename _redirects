@@ -3,7 +3,8 @@
 /whatsapp-blue-friday-gl   https://wa.me/34619620363?text=Ola%20MCarmen%2C%20inter%C3%A9same%20o%20Blue%20Friday%20de%20Essenzia%20Dormire   302
 /suscribirse   /suscribirse.html   200
 /suscribete    /suscribirse.html   301
-/suscribirse-feria   /suscribirse-feria.html   200
+/suscribirse-feria   /suscribirse.html   301!
+/suscribirse-feria.html   /suscribirse.html   301!
 /catalogo   /catalogo.html   301!
 # URL única con .html (la que usan canonical, hreflang y sitemap): la dirección sin .html redirige con 301
 /treku-galicia   /treku-galicia.html   301!
@@ -16,7 +17,9 @@
 /normativa-mueble   /normativa-mueble.html   301!
 /guia-tejidos-naturales   /guia-tejidos-naturales.html   301!
 /novedad-sweetbedding   /novedad-sweetbedding.html   301!
-/feria-habitat-2026   /feria-habitat-2026.html   301!
+# Feria cerrada: queda solo el balance
+/feria-habitat-2026   /balance-feria-habitat-2026.html   301!
+/feria-habitat-2026.html   /balance-feria-habitat-2026.html   301!
 /balance-feria-habitat-2026   /balance-feria-habitat-2026.html   301!
 /gl/treku-galicia   /gl/treku-galicia.html   301!
 /gl/baixmoduls-galicia   /gl/baixmoduls-galicia.html   301!
@@ -28,7 +31,8 @@
 /gl/normativa-mueble   /gl/normativa-mueble.html   301!
 /gl/guia-tejidos-naturales   /gl/guia-tejidos-naturales.html   301!
 /gl/novedad-sweetbedding   /gl/novedad-sweetbedding.html   301!
-/gl/feria-habitat-2026   /gl/feria-habitat-2026.html   301!
+/gl/feria-habitat-2026   /gl/balance-feria-habitat-2026.html   301!
+/gl/feria-habitat-2026.html   /gl/balance-feria-habitat-2026.html   301!
 /gl/balance-feria-habitat-2026   /gl/balance-feria-habitat-2026.html   301!
 /gl/catalogo   /gl/catalogo.html   301!
 # Versión en gallego: lo que no exista dentro de /gl/ (imágenes, fuentes, páginas sin traducir) se sirve desde la raíz

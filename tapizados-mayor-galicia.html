@@ -156,7 +156,7 @@ footer a{color:#8A7F74}
     <ul>
       <li><a href="/normativa-mueble.html" data-gl="Normativa do moble 2026-2030: residuos, ecodeseño e químicos">Normativa del mueble 2026-2030: residuos, ecodiseño y químicos</a></li>
       <li><a href="/guia-tejidos-naturales.html" data-gl="Por que se engurran os tecidos naturais (liño, algodón, viscosa)">Por qué se arrugan los tejidos naturales (lino, algodón, viscosa)</a></li>
-      <li><a href="/feria-habitat-2026.html" data-gl="Feira Hábitat València 2026: fotos e vídeos das novidades">Feria Hábitat València 2026: fotos y vídeos de las novedades</a></li>
+      <li><a href="/balance-feria-habitat-2026.html" data-gl="Balance da Feira Hábitat València 2026">Balance de Feria Hábitat València 2026</a></li>
     </ul>
   </nav>
 </main>
@@ -168,7 +168,7 @@ footer a{color:#8A7F74}
 <script>
   // Mismo idioma que el sitio principal (Castellano / Galego)
   try{
-    if(localStorage.getItem("mcsLang")==="gl"){
+    if(/^\/gl(\/|$)/.test(location.pathname)){
       document.documentElement.lang="gl";
       document.title="Tapizados Mayor en Galicia: sofás e tapicería | MCS";
       document.querySelectorAll("[data-gl]").forEach(function(el){el.innerHTML=el.getAttribute("data-gl")});

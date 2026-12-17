@@ -129,7 +129,6 @@
     <ul>
     <li><a href="/normativa-mueble.html" data-es="Normativa del mueble 2026-2030: residuos, ecodiseño y químicos" data-gl="Normativa do moble 2026-2030: residuos, ecodeseño e químicos">Normativa del mueble 2026-2030: residuos, ecodiseño y químicos</a></li>
     <li><a href="/novedad-sweetbedding.html" data-es="SweetBedding: colchones de látex natural" data-gl="SweetBedding: colchóns de látex natural">SweetBedding: colchones de látex natural</a></li>
-    <li><a href="/feria-habitat-2026.html" data-es="Feria Hábitat València 2026: fotos y vídeos de las novedades" data-gl="Feira Hábitat València 2026: fotos e vídeos das novidades">Feria Hábitat València 2026: fotos y vídeos de las novedades</a></li>
     <li><a href="/balance-feria-habitat-2026.html" data-es="Balance de Feria Hábitat València 2026" data-gl="Balance da Feira Hábitat València 2026">Balance de Feria Hábitat València 2026</a></li>
     </ul>
     <p class="mcs-rel-n"><a href="/#marcas" data-es="Marcas representadas" data-gl="Marcas representadas">Marcas representadas</a> · <a href="/catalogo.html" data-es="Catálogo" data-gl="Catálogo">Catálogo</a> · <a href="/#contacto" data-es="Contacto" data-gl="Contacto">Contacto</a></p>
@@ -143,7 +142,7 @@
 <script>
   // Mismo idioma que el sitio principal (Castellano / Galego)
   try{
-    if(localStorage.getItem("mcsLang")==="gl"){
+    if(/^\/gl(\/|$)/.test(location.pathname)){
       document.documentElement.lang="gl";
       document.title="Por que se engurran o liño, o algodón e a viscosa | MCS";
       document.querySelectorAll("[data-gl]").forEach(function(el){el.innerHTML=el.getAttribute("data-gl")});
