@@ -318,7 +318,7 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 ## Correcciones del 17/12/2026
 
 - **Textos en singular:** MCarmen trabaja sola. Escribir siempre en primera persona del singular ("te ayudo", "represento", "escríbeme"), también en gallego y en los textos legales.
-- **SweetBedding es un fabricante suizo.** No incluirlo en frases de "fabricantes nacionales".
+- **SweetBedding es un fabricante suizo.** La web no usa la expresión "fabricantes nacionales" (retirada a petición de MCarmen).
 - **Feria Hábitat 2026 cerrada:** `feria-habitat-2026.html` y `suscribirse-feria.html` borradas; `_redirects` lleva a `balance-feria-habitat-2026.html` y a `suscribirse.html`. Las fotos siguen en `content/catalogo/feria/`.
 - **Novedades con fecha:** cada entrada de `mcsNovedades` lleva `dia:"AAAA-MM-DD"` (obligatorio). Orden: la más reciente primero.
 - **Idioma:** lo decide la dirección (`/gl/` = gallego; el resto, castellano). `localStorage.mcsLang` solo lo usan las páginas de suscripción. El build traduce también los datos estructurados (migas de pan).
