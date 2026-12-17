@@ -69,6 +69,7 @@ header .mcs-ap-pulse{white-space:nowrap}
 .mt-tab{min-height:48px;padding:8px 6px;font-size:13px;line-height:1.2;font-weight:600;color:#121212;background:transparent;border:0;border-left:1px solid #121212;cursor:pointer}.mt-tab:first-child{border-left:0}
 .mt-tab[aria-pressed="true"]{background:#121212;color:#fff}.mt-tab:focus-visible{outline:2px solid #8F6F3F;outline-offset:2px}
 .mt-two{display:grid;gap:12px;margin-bottom:16px}.mt-two .mt-alt{margin-top:0;display:flex;flex-direction:column}
+.mt-change{min-height:44px;padding:0;background:none;border:0;cursor:pointer;font-size:14px;font-weight:600;color:#121212;text-decoration:underline;text-decoration-color:#C5A880;text-underline-offset:4px;display:block}
 .mt-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:auto;padding-top:12px}.mt-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#121212;text-decoration:underline;text-decoration-color:#C5A880;text-underline-offset:4px}
 .mt-facts{list-style:none;margin:0 0 26px;padding:0}
 .mt-facts li{padding:14px 0;border-bottom:1px solid #EDE8E0;font-size:15px;line-height:1.45;color:#5A534D}
@@ -97,7 +98,7 @@ header .mcs-ap-pulse{white-space:nowrap}
 .mt-why{font-size:15px;line-height:1.65;margin-top:14px}.mt-alt .mt-why{font-size:14px;color:#5A534D;margin-top:10px}
 .mt-by{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#6B645E;margin:22px 0 10px}
 .mt-chips{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.mt-chips li{border:1px solid #EDE8E0;background:#FAF8F5;padding:7px 12px;font-size:13px}
-.mt-cta{display:flex;flex-wrap:wrap;gap:10px}.mt-cta .mt-btn{flex:1 1 230px}
+.mt-cta{display:flex;flex-wrap:wrap;gap:10px}.mt-prov .mt-opt{min-height:56px;justify-content:center}.mt-cta .mt-btn{flex:1 1 230px}
 .mt-note{font-size:13px;line-height:1.6;color:#6B645E;margin-top:16px}.mt-note a{color:#121212;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .mt-q:focus,.mt-brand:focus{outline:none}.mt-btn:focus-visible,.mt-opt:focus-visible,.mt-back:focus-visible{outline:2px solid #8F6F3F;outline-offset:2px}
 .mt-fade{animation:mtFade .3s ease both}@keyframes mtFade{from{opacity:0}to{opacity:1}}
@@ -105,6 +106,8 @@ header .mcs-ap-pulse{white-space:nowrap}
 @media (max-width:1023px){.mcs-wa-float,.mcs-home-float,#mcs-catalogo-btn{transition:opacity .2s}html.mt-on .mcs-wa-float,html.mt-on .mcs-home-float,html.mt-on #mcs-catalogo-btn{opacity:0;pointer-events:none}}
 @media (max-width:479px){.mt-cta .mt-btn,.mt-hero{padding-left:14px;padding-right:14px;letter-spacing:.05em}}
 @media (min-width:640px){.mt-panel{padding:34px 36px}.mt-opts,.mt-two{grid-template-columns:1fr 1fr}.mt-q{font-size:30px}.mt-res{padding:34px}}
+@media (min-width:640px){.mt-two.mt-one{grid-template-columns:1fr}}
+@media (max-width:639px){.mt-opts.mt-prov{grid-template-columns:1fr 1fr}}
 @media (min-width:1024px){.mt-in{grid-template-columns:.8fr 1.2fr;gap:56px;padding:96px 32px;align-items:start}.mt-h{font-size:44px}.mt-brand{font-size:50px}}
 /* De 1024 a 1279 px no cabe el menú completo: se usa el desplegable */
 @media (min-width:1024px) and (max-width:1279px){header nav,header .hidden.lg\:flex{display:none!important}header .lg\:hidden{display:block!important}}

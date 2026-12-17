@@ -1,7 +1,8 @@
 /* Test «¿Qué marca encaja en tu tienda?» de la portada (sección #test-marca).
    Preguntas, puntuaciones y desempates: tal cual el test original de MCarmen. No cambiarlos sin que ella lo pida.
    Regla de MCarmen (17/12/2026): si en las respuestas sale el descanso, Essenzia Dormire se recomienda siempre.
-   Pestañas "Solo descanso" y "Solo tapicería": van directas a sus fabricantes, sin preguntas.
+   Tapizados Mayor solo se representa en Ourense y Pontevedra: se pregunta la provincia antes y en A Coruña y Lugo no sale.
+   Pestañas "Solo descanso" y "Solo tapicería": van directas a sus fabricantes (tapicería pregunta antes la provincia).
    La pantalla de inicio está en index.html (mcsTest); aquí van las preguntas y el resultado. En /gl/ sale en gallego. */
 (function(){
   "use strict";
@@ -135,7 +136,8 @@
     see:"Ver ", cat:"Ver catálogos", and:" e ", ask:"Pedir información por WhatsApp",
     rest:["Se só buscas descanso, estas son as miñas dúas marcas","Colchóns, somieres e almofadas. Ensínoche as dúas e elixes a que mellor encaixa coa túa tenda.","Ola MCarmen, veño da túa web. Na miña tenda busco só descanso. Pódesme enviar información e tarifas de "],
     sofa:["Se só buscas tapicería, estas son as miñas dúas marcas","Sofás relax, sofás cama e sofá contemporáneo. Ensínoche as dúas e elixes a que mellor encaixa coa túa tenda.","Ola MCarmen, veño da túa web. Na miña tenda busco só tapicería. Pódesme enviar información e tarifas de "],
-    zone:"Represéntoa en Ourense e Pontevedra.",
+    prov:["Antes de empezar","En que provincia está a túa tenda?","Así recoméndoche só marcas que podo ofrecerche na túa zona."], provMsg:"Provincia: ", change:"Cambiar provincia",
+    sofa1:["Se só buscas tapicería, esta é a miña marca na túa zona","Sofá contemporáneo. Ensínocho e ves como encaixa na túa tenda."],
     msg:["Ola MCarmen, fixen o test da túa web.","Marca recomendada: ","alternativa: ","A miña tenda: ","O meu cliente: ","Espazo de exposición: ","Quero reforzar: ","Pódesme enviar a tarifa de "]
   } : {
     step:["Pregunta "," de "], bar:"Progreso del test", back:"Atrás", kicker:"Tu recomendación", main:"Marca principal", alt:"Y como alternativa",
@@ -146,12 +148,18 @@
     see:"Ver ", cat:"Ver catálogos", and:" y ", ask:"Pedir información por WhatsApp",
     rest:["Si solo buscas descanso, estas son mis dos marcas","Colchones, somieres y almohadas. Te enseño las dos y eliges la que mejor encaja con tu tienda.","Hola MCarmen, vengo de tu web. En mi tienda busco solo descanso. ¿Me puedes enviar información y tarifas de "],
     sofa:["Si solo buscas tapicería, estas son mis dos marcas","Sofás relax, sofás cama y sofá contemporáneo. Te enseño las dos y eliges la que mejor encaja con tu tienda.","Hola MCarmen, vengo de tu web. En mi tienda busco solo tapicería. ¿Me puedes enviar información y tarifas de "],
-    zone:"La represento en Ourense y Pontevedra.",
+    prov:["Antes de empezar","¿En qué provincia está tu tienda?","Así te recomiendo solo marcas que puedo ofrecerte en tu zona."], provMsg:"Provincia: ", change:"Cambiar provincia",
+    sofa1:["Si solo buscas tapicería, esta es mi marca en tu zona","Sofá contemporáneo. Te lo enseño y ves cómo encaja en tu tienda."],
     msg:["Hola MCarmen, he hecho el test de tu web.","Marca recomendada: ","alternativa: ","Mi tienda: ","Mi cliente: ","Espacio de exposición: ","Quiero reforzar: ","¿Me puedes enviar la tarifa de "]
   };
 
   var answers = [];   // índice elegido por pregunta
   var current = 0;
+  var PROV = ["A Coruña", "Lugo", "Ourense", "Pontevedra"];
+  var MAYOR_EN = ["Ourense", "Pontevedra"];
+  var prov = "";        // provincia de la tienda
+  var provNext = "";    // qué se abre tras elegirla: "quiz" o "sofa"
+  function available(k){ return k !== "mayor" || MAYOR_EN.indexOf(prov) > -1; }
   var timer = 0;
   var busy = false;   // evita que un doble toque se salte una pregunta
   var $ = function(id){ return document.getElementById(id); };
@@ -176,7 +184,7 @@
 
   // Marca principal, alternativa y, si sale el descanso y no está ya, Essenzia Dormire como tercera.
   function recommend(){
-    var r = computeRanking().slice(0, 2);
+    var r = computeRanking().filter(available).slice(0, 2);
     var descanso = answers[0] === 2 || answers[3] === 2 || r.indexOf("sweet") > -1;
     if (descanso && r.indexOf("essenzia") < 0) r.push("essenzia");
     return r;
@@ -205,14 +213,28 @@
     io.observe($("mt-panel"));
   }
 
+  function renderProv(next){
+    watch(); busy = false; provNext = next;
+    if (intro === null) intro = $("mt-body").innerHTML;
+    $("mt-body").innerHTML = '<div class="mt-row"><span class="mt-step">' + T.prov[0] + '</span></div>' +
+      '<h3 class="mt-q" id="mt-q" tabindex="-1">' + T.prov[1] + '</h3><p class="mt-sub">' + T.prov[2] + '</p><div class="mt-opts mt-prov">' +
+      PROV.map(function(p){ return '<button type="button" class="mt-opt' + (p === prov ? ' is-on' : '') + '" data-prov="' + p + '"><span class="mt-ot">' + p + '</span></button>'; }).join("") + '</div>';
+    enter("mt-q");
+  }
+  function chooseProv(b){
+    if (busy) return;
+    busy = true; prov = b.getAttribute("data-prov");
+    [].forEach.call(b.parentElement.children, function(x){ x.classList.toggle("is-on", x === b); });
+    timer = setTimeout(function(){ if (provNext === "sofa") openTab("sofa"); else renderQuestion(); }, 260);
+  }
+
   function renderQuestion(){
     watch();
-    if (intro === null) intro = $("mt-body").innerHTML;
     var q = QUESTIONS[current], n = QUESTIONS.length;
     busy = false;
     $("mt-body").innerHTML =
       '<div class="mt-row"><span class="mt-step">' + T.step[0] + (current + 1) + T.step[1] + n + '</span>' +
-      (current ? '<button type="button" class="mt-back" data-mt="back"><span aria-hidden="true">←</span> ' + T.back + '</button>' : '') + '</div>' +
+      '<button type="button" class="mt-back" data-mt="back"><span aria-hidden="true">←</span> ' + T.back + '</button></div>' +
       '<div class="mt-bar" role="progressbar" aria-label="' + T.bar + '" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + current + '"><div id="mt-fill" style="width:' + (current / n * 100) + '%"></div></div>' +
       '<h3 class="mt-q" id="mt-q" tabindex="-1">' + q.title + '</h3><p class="mt-sub">' + q.sub + '</p><div class="mt-opts">' +
       q.options.map(function(o, i){
@@ -240,6 +262,7 @@
       m[0] + "\n" +
       m[1] + main.name + " (" + m[2] + alt.name + ").\n" +
       (plus ? T.plusMsg + plus.name + ".\n" : "") +
+      T.provMsg + prov + ".\n" +
       m[3] + chosen(0).label + ".\n" +
       m[4] + chosen(1).label + ".\n" +
       m[5] + chosen(2).label + ".\n" +
@@ -268,15 +291,18 @@
     if (intro === null) intro = $("mt-body").innerHTML;
     [].forEach.call(document.querySelectorAll("#mt-panel .mt-tab"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-tab") === name)); });
     if (name === "test") { answers = []; current = 0; $("mt-body").innerHTML = intro; return enter(""); }
-    var x = T[name], keys = name === "rest" ? ["essenzia", "sweet"] : ["mayor", "king"];
+    if (name === "sofa" && !prov) return renderProv("sofa");
+    var x = T[name], keys = name === "rest" ? ["essenzia", "sweet"] : ["mayor", "king"].filter(available), one = keys.length === 1;
+    var ask = x[2] + keys.map(function(k){ return BRANDS[k].name; }).join(T.and) + "?" + (name === "sofa" ? " " + T.provMsg + prov + "." : "");
+    if (one) x = T.sofa1;
     $("mt-body").innerHTML =
-      '<h3 class="mt-q" id="mt-q" tabindex="-1">' + x[0] + '</h3><p class="mt-sub">' + x[1] + '</p><div class="mt-two">' +
+      '<h3 class="mt-q" id="mt-q" tabindex="-1">' + x[0] + '</h3><p class="mt-sub">' + x[1] + (name === "sofa" ? ' <button type="button" class="mt-change" data-mt="prov">' + prov + ' · ' + T.change + '</button>' : '') + '</p><div class="mt-two' + (one ? ' mt-one' : '') + '">' +
       keys.map(function(k){
         var b = BRANDS[k], l = LINKS[k];
-        return '<div class="mt-alt"><h4 class="mt-brand2">' + b.name + '</h4><p class="mt-orig">' + b.origin + '</p><p class="mt-why">' + b.why + (k === "mayor" ? ' <b>' + T.zone + '</b>' : '') + '</p>' +
+        return '<div class="mt-alt"><h4 class="mt-brand2">' + b.name + '</h4><p class="mt-orig">' + b.origin + '</p><p class="mt-why">' + b.why + '</p>' +
           '<p class="mt-links"><a href="' + (GL ? "/gl/" : "/") + l[0] + '">' + T.see + b.name + '</a><a href="#marca-' + l[1] + '">' + T.cat + '</a></p></div>';
       }).join("") + '</div><div class="mt-cta"><a class="mt-btn mt-gold" id="mt-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/34619620363?text=' +
-      encodeURIComponent(x[2] + BRANDS[keys[0]].name + T.and + BRANDS[keys[1]].name + "?") + '">' + WA + T.ask + '</a></div>';
+      encodeURIComponent(ask) + '">' + WA + T.ask + '</a></div>';
     enter("mt-q");
   }
   var WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.25 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>';
@@ -284,11 +310,14 @@
   document.addEventListener("click", function(e){
     var tab = e.target.closest && e.target.closest("#mt-panel [data-tab]");
     if (tab) return openTab(tab.getAttribute("data-tab"));
+    var pv = e.target.closest && e.target.closest("#mt-panel [data-prov]");
+    if (pv) return chooseProv(pv);
     var b = e.target.closest && e.target.closest("#mt-panel [data-mt]");
     if (!b) return;
     var a = b.getAttribute("data-mt");
-    if (a === "start") { answers = []; current = 0; renderQuestion(); }
-    else if (a === "back") { if (current > 0 && !busy) { current--; renderQuestion(); } }
+    if (a === "start") { answers = []; current = 0; renderProv("quiz"); }
+    else if (a === "prov") renderProv("sofa");
+    else if (a === "back") { if (!busy) { if (current > 0) { current--; renderQuestion(); } else renderProv("quiz"); } }
     else choose(Number(a), b);
   });
 })();
