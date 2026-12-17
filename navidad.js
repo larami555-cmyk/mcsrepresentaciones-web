@@ -22,6 +22,7 @@
     ".mcs-xmas-card .mx-t3{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(34px,4.1vw,58px);color:#D9BC8C;margin-top:3.5%}" +
     "@media (min-width:1024px){.mcs-xmas-wrap-c{left:50%!important;right:auto!important;transform:translateX(-50%)}}" +
     ".mcs-xmas-star{display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:top}" +
+    "@media (max-width:639px){.mcs-xmas-star{width:10px;height:10px;margin:0 -5px 0 -6px;flex-shrink:0}}" +
     "#mcs-xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:40}" +
     /* cabecera oscura */
     "header.mcs-xmas-header{background:#15110D!important;border-bottom:1px solid rgba(197,168,128,.45)!important}" +
@@ -107,6 +108,8 @@
       qs.removeAttribute("srcset");
       qs.style.objectPosition = "50% 22%";
     }
+    var lc = document.querySelector('img[src*="logo-mcs-cabecera.webp"]');
+    if (lc) lc.setAttribute("src", "/images/portada/logo-mcs-cabecera-claro.webp"); // sobre la cabecera oscura, letras claras
     var cab = document.querySelector("header");
     if (cab && !cab.classList.contains("mcs-xmas-header")) cab.classList.add("mcs-xmas-header");
     var h1 = document.querySelector("h1"), sec = h1 && h1.closest("section");

@@ -57,8 +57,8 @@ BRANDS = [
             "Treku fabrica moble contemporáneo en Zarautz desde 1947 e exporta a máis de 50 países. Son pezas de autor en chapa natural, con acabados moi coidados: a calidade e o deseño ante todo."),
         p2=("Trabajo con los catálogos Living, Night, Systems y Contract, las colecciones Bidea, Lur y Tarte y las novedades News 27. Hay tarifa de hogar y tarifa de contract.",
             "Traballo cos catálogos Living, Night, Systems e Contract, as coleccións Bidea, Lur e Tarte e as novidades News 27. Hai tarifa de fogar e tarifa de contract."),
-        p3=("Las tiendas distribuidoras tienen además el configurador online DecoTreku: sirve para generar presupuestos, enviar pedidos y guardar proyectos con los precios de tu tarifa. En <a href=\"/feria-habitat-2026.html\">Feria Hábitat València 2026</a> estuve con sus novedades.",
-            "As tendas distribuidoras teñen ademais o configurador en liña DecoTreku: serve para xerar orzamentos, enviar pedidos e gardar proxectos cos prezos da túa tarifa. Na <a href=\"/feria-habitat-2026.html\">Feira Hábitat València 2026</a> estiven coas súas novidades."),
+        p3=("Las tiendas distribuidoras tienen además el configurador online DecoTreku: sirve para generar presupuestos, enviar pedidos y guardar proyectos con los precios de tu tarifa. En <a href=\"/balance-feria-habitat-2026.html\">Feria Hábitat València 2026</a> estuve con sus novedades.",
+            "As tendas distribuidoras teñen ademais o configurador en liña DecoTreku: serve para xerar orzamentos, enviar pedidos e gardar proxectos cos prezos da túa tarifa. Na <a href=\"/balance-feria-habitat-2026.html\">Feira Hábitat València 2026</a> estiven coas súas novidades."),
     ),
     dict(
         slug="baixmoduls-galicia",
@@ -105,8 +105,8 @@ BRANDS = [
             "Essenzia Dormire é un fabricante de descanso de Murcia: tecnoloxía de descanso premium certificada."),
         p2=("Trabajo con el Catálogo General, el catálogo Magnifique, el modelo Springcool 2.0 y la carta de Telas 2026.",
             "Traballo co Catálogo Xeral, o catálogo Magnifique, o modelo Springcool 2.0 e a carta de Teas 2026."),
-        p3=("En <a href=\"/feria-habitat-2026.html\">Feria Hábitat València 2026</a> estuve con sus novedades; en esa página tienes fotos y vídeos del stand. Y si un cliente te pregunta por las arrugas de una funda, te servirá la <a href=\"/guia-tejidos-naturales.html\">guía de tejidos naturales</a>.",
-            "Na <a href=\"/feria-habitat-2026.html\">Feira Hábitat València 2026</a> estiven coas súas novidades; nesa páxina tes fotos e vídeos do stand. E se un cliente che pregunta polas engurras dunha funda, serviráche a <a href=\"/guia-tejidos-naturales.html\">guía de tecidos naturais</a>."),
+        p3=("En <a href=\"/balance-feria-habitat-2026.html\">Feria Hábitat València 2026</a> estuve con sus novedades. Y si un cliente te pregunta por las arrugas de una funda, te servirá la <a href=\"/guia-tejidos-naturales.html\">guía de tejidos naturales</a>.",
+            "Na <a href=\"/balance-feria-habitat-2026.html\">Feira Hábitat València 2026</a> estiven coas súas novidades. E se un cliente che pregunta polas engurras dunha funda, serviráche a <a href=\"/guia-tejidos-naturales.html\">guía de tecidos naturais</a>."),
     ),
     dict(
         slug="sweetbedding-galicia",
@@ -114,11 +114,11 @@ BRANDS = [
              "Colchóns de núcleos perfilados e molas ensacadas, xunto con complementos de descanso. Encaixa en colchoarías que buscan diferenciar a súa oferta e explicarlle ao cliente as características dos materiais e do soporte."), id="sweetbedding", folder=None, catalogs=True, name="SweetBedding", photo="images/novedad-sweetbedding.jpg",
         logo="images/logo-sweetbedding.png", web="https://sweetbedding.es",
         cat=("colchones y descanso", "colchóns e descanso"),
-        tag=("Descanso · Fabricación suiza", "Descanso · Fabricación suíza"),
+        tag=("Descanso · Fabricante suizo", "Descanso · Fabricante suízo"),
         intro=("Soy la agente comercial de SweetBedding para las tiendas de muebles y de descanso de A Coruña, Lugo, Ourense y Pontevedra.",
                "Son a axente comercial de SweetBedding para as tendas de mobles e de descanso da Coruña, Lugo, Ourense e Pontevedra."),
-        p1=("SweetBedding es una marca de descanso de fabricación suiza: colchones artesanales de diseño anatómico en tres colecciones, más somieres y almohadas.",
-            "SweetBedding é unha marca de descanso de fabricación suíza: colchóns artesanais de deseño anatómico en tres coleccións, máis somieres e almofadas."),
+        p1=("SweetBedding es un fabricante suizo de descanso: colchones artesanales de diseño anatómico en tres colecciones, más somieres y almohadas.",
+            "SweetBedding é un fabricante suízo de descanso: colchóns artesanais de deseño anatómico en tres coleccións, máis somieres e almofadas."),
         p2=("Los colchones van de 80 a 200 cm de ancho, en largos de 190 y 200 cm. El programa se completa con somieres articulados de motor silencioso, bases tapizadas y almohadas.",
             "Os colchóns van de 80 a 200 cm de ancho, en longos de 190 e 200 cm. O programa complétase con somieres articulados de motor silencioso, bases tapizadas e almofadas."),
         p3=("Las tres colecciones, modelo a modelo, están en la <a href=\"/novedad-sweetbedding.html\">ficha de SweetBedding</a>.",
@@ -221,7 +221,7 @@ footer a{color:#8A7F74}
 ARTICLES = [
     ("normativa-mueble.html", "Normativa del mueble 2026-2030: residuos, ecodiseño y químicos", "Normativa do moble 2026-2030: residuos, ecodeseño e químicos"),
     ("guia-tejidos-naturales.html", "Por qué se arrugan los tejidos naturales (lino, algodón, viscosa)", "Por que se engurran os tecidos naturais (liño, algodón, viscosa)"),
-    ("feria-habitat-2026.html", "Feria Hábitat València 2026: fotos y vídeos de las novedades", "Feira Hábitat València 2026: fotos e vídeos das novidades"),
+    ("balance-feria-habitat-2026.html", "Balance de Feria Hábitat València 2026", "Balance da Feira Hábitat València 2026"),
 ]
 
 
@@ -390,7 +390,7 @@ def page(b):
 <script>
   // Mismo idioma que el sitio principal (Castellano / Galego)
   try{{
-    if(localStorage.getItem("mcsLang")==="gl"){{
+    if(/^\\/gl(\\/|$)/.test(location.pathname)){{
       document.documentElement.lang="gl";
       document.title={json.dumps(title_gl, ensure_ascii=False)};
       document.querySelectorAll("[data-gl]").forEach(function(el){{el.innerHTML=el.getAttribute("data-gl")}});

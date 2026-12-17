@@ -10,10 +10,11 @@
   if (!GA_ID) return;
 
   var gl = false;
-  try { gl = localStorage.getItem("mcsLang") === "gl"; } catch (e) {}
+  // El idioma lo marca la dirección (/gl/). Solo las páginas de suscripción, que no tienen versión /gl/, usan el guardado.
+  try { gl = /^\/gl(\/|$)/.test(location.pathname) || (/^\/suscri/.test(location.pathname) && localStorage.getItem("mcsLang") === "gl"); } catch (e) {}
   var T = gl
-    ? { txt: "Usamos cookies de analítica (Google Analytics) para saber como se usa a web. Só se activan se as aceptas.", ok: "Aceptar", no: "Rexeitar", more: "Máis información sobre as cookies" }
-    : { txt: "Usamos cookies de analítica (Google Analytics) para saber cómo se usa la web. Solo se activan si las aceptas.", ok: "Aceptar", no: "Rechazar", more: "Más información sobre las cookies" };
+    ? { txt: "Esta web usa cookies de analítica (Google Analytics) para saber como se usa a web. Só se activan se as aceptas.", ok: "Aceptar", no: "Rexeitar", more: "Máis información sobre as cookies" }
+    : { txt: "Esta web usa cookies de analítica (Google Analytics) para saber cómo se usa la web. Solo se activan si las aceptas.", ok: "Aceptar", no: "Rechazar", more: "Más información sobre las cookies" };
 
   function read() {
     try {

@@ -44,7 +44,7 @@ async function renderApp(src, lang) {
   const dom = new JSDOM(page, {
     runScripts: "dangerously",
     pretendToBeVisual: true,
-    url: "https://mcsrepresentaciones.es/",
+    url: "https://mcsrepresentaciones.es/" + (lang === "gl" ? "gl/" : ""), // la app elige idioma por la dirección
     virtualConsole: vc,
     beforeParse(w) {
       const noop = () => {};
@@ -52,7 +52,6 @@ async function renderApp(src, lang) {
       w.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
       w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
       w.scrollTo = noop;
-      try { w.localStorage.setItem("mcsLang", lang); } catch {}
     },
   });
   await new Promise((r) => setTimeout(r, 1500));
@@ -126,6 +125,54 @@ function buildCatalog() {
   console.log(`[static] catalogo.html: ${cards.length} tarjetas escritas`);
 }
 
+// ---------------------------------------------------------------- fotos ligeras
+// Las fotos se suben a tamaño original (hasta 2 MB). Aquí se genera una copia WebP de cada una en /images/mini/
+// y las páginas cargan esa copia. Los originales no se tocan. Si una foto falla, se queda la original.
+async function buildThumbs() {
+  const sharp = (await import("sharp")).default;
+  const made = new Map();
+  async function mini(url, width) {
+    const rel = decodeURIComponent(url.replace(/^\.?\//, "").split("?")[0]);
+    const key = rel + "@" + width;
+    if (made.has(key)) return made.get(key);
+    let out = null;
+    const file = path.join(ROOT, rel);
+    if (/^images\/.+\.(jpe?g|png|webp)$/i.test(rel) && fs.existsSync(file) && fs.statSync(file).size > 25 * 1024) {
+      try {
+        const buf = await sharp(file).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();
+        if (buf.length < fs.statSync(file).size * 0.9) {
+          const name = `images/mini/${rel.slice(7).replace(/\.[^.]+$/, "").replace(/[^\w./-]+/g, "_")}-${path.extname(rel).slice(1)}-${width}.webp`;
+          fs.mkdirSync(path.dirname(path.join(ROOT, name)), { recursive: true });
+          fs.writeFileSync(path.join(ROOT, name), buf);
+          out = "/" + name;
+        }
+      } catch (e) {
+        console.error(`[static] AVISO: foto sin versión ligera (${rel}): ${e.message}`);
+      }
+    }
+    made.set(key, out);
+    return out;
+  }
+  let before = 0, after = 0;
+  for (const file of GL_PAGES) {
+    if (!fs.existsSync(path.join(ROOT, file))) continue;
+    let html = read(file);
+    const body = html.indexOf("<body");
+    const tags = [...new Set(html.slice(body).match(/<img\b[^>]*>/g) || [])];
+    for (const tag of tags) {
+      const src = tag.match(/\ssrc="([^"$]+)"/)?.[1];
+      if (!src || /\/logo[^/]*$/.test(src)) continue;
+      const small = await mini(src.replace(/&amp;/g, "&"), src.includes("/catalogo/") ? 640 : 1100);
+      if (!small) continue;
+      before += fs.statSync(path.join(ROOT, decodeURIComponent(src.replace(/&amp;/g, "&").replace(/^\.?\//, "")))).size;
+      after += fs.statSync(path.join(ROOT, small)).size;
+      html = html.split(tag).join(tag.replace(`src="${src}"`, `src="${small}"`));
+    }
+    write(file, html);
+  }
+  console.log(`[static] fotos ligeras: ${[...made.values()].filter(Boolean).length} copias, de ${(before / 1048576).toFixed(1)} MB a ${(after / 1048576).toFixed(1)} MB`);
+}
+
 // ---------------------------------------------------------------- gallego (/gl/)
 const SITE = "https://mcsrepresentaciones.es";
 const GL_PAGES = [
@@ -133,7 +180,7 @@ const GL_PAGES = [
   "treku-galicia.html", "baixmoduls-galicia.html", "tobisa-galicia.html", "essenzia-dormire-galicia.html",
   "sweetbedding-galicia.html", "tapizados-mayor-galicia.html", "kingsofa-galicia.html",
   "normativa-mueble.html", "guia-tejidos-naturales.html", "novedad-sweetbedding.html",
-  "feria-habitat-2026.html", "balance-feria-habitat-2026.html",
+  "balance-feria-habitat-2026.html",
   "agenda-ferias-2027.html",
   "bidea-treku.html",
 ];
@@ -143,8 +190,14 @@ const GL_INDEX = {
 };
 const esUrl = (f) => SITE + "/" + (f === "index.html" ? "" : f);
 const glUrl = (f) => SITE + "/gl/" + (f === "index.html" ? "" : f);
-// Fija el gallego antes de que arranque nada: la app y los scripts de cada página leen localStorage.mcsLang.
+// Recuerda el gallego para las páginas sin versión /gl/ (suscripción). El resto decide el idioma por la dirección.
 const FORCE_GL = '<script>try{localStorage.setItem("mcsLang","gl")}catch(e){}</script>';
+
+const CRUMB_GL = { Inicio: "Inicio", Marcas: "Marcas", Novedades: "Novidades", "Catálogo": "Catálogo" };
+const ARIA_GL = {
+  "Migas de pan": "Ruta de navegación", "Otras marcas": "Outras marcas", "Más contenidos": "Máis contidos",
+  "Catálogo de fotos por marca": "Catálogo de fotos por marca", "MCS Representaciones, inicio": "MCS Representaciones, inicio",
+};
 
 function setMeta(doc, sel, value) {
   doc.querySelectorAll(sel).forEach((el) => el.setAttribute("content", value));
@@ -170,6 +223,36 @@ function toGalician(doc, file, title, desc, glSet) {
     const h = hash ? "#" + hash : "";
     if (p === "/" || p === "/index.html") a.setAttribute("href", "/gl/" + h);
     else if (glSet.has(p.slice(1))) a.setAttribute("href", "/gl" + p + h);
+  });
+  // Etiquetas de navegación para lectores de pantalla.
+  doc.querySelectorAll("[aria-label]").forEach((el) => {
+    const v = ARIA_GL[el.getAttribute("aria-label")];
+    if (v) el.setAttribute("aria-label", v);
+  });
+  // Datos estructurados (incluidas las migas de pan que enseña Google): textos y direcciones en gallego.
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach((sc) => {
+    const ld = JSON.parse(sc.textContent);
+    const h1 = doc.querySelector("h1")?.innerHTML.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    const toGl = (u) => {
+      if (typeof u !== "string" || !u.startsWith(SITE + "/")) return u;
+      const [p, hash] = u.slice(SITE.length + 1).split("#");
+      return glSet.has(p || "index.html") ? glUrl(p || "index.html") + (hash ? "#" + hash : "") : u;
+    };
+    for (const n of ld["@graph"] || []) {
+      if (n["@type"] === "BreadcrumbList") {
+        n.itemListElement.forEach((it, i, all) => {
+          it.item = toGl(it.item);
+          it.name = i > 0 && i === all.length - 1 ? h1 || it.name : CRUMB_GL[it.name] || it.name;
+        });
+      } else if (["WebPage", "Article", "CollectionPage"].includes(n["@type"])) {
+        n.inLanguage = "gl";
+        for (const k of ["@id", "url", "mainEntityOfPage"]) if (n[k]) n[k] = toGl(n[k]);
+        if (n.headline) n.headline = h1 || n.headline;
+        if (n.name && title) n.name = title.split(" | ")[0];
+        if (desc) n.description = desc;
+      }
+    }
+    sc.textContent = JSON.stringify(ld);
   });
   doc.head.insertAdjacentHTML("afterbegin", FORCE_GL);
 }
@@ -232,7 +315,7 @@ async function buildGalician() {
 
 // ---------------------------------------------------------------- ejecución
 let failed = false;
-for (const [name, step] of [["portada", buildIndex], ["catálogo", buildCatalog], ["versión en gallego", buildGalician]]) {
+for (const [name, step] of [["portada", buildIndex], ["catálogo", buildCatalog], ["fotos ligeras", buildThumbs], ["versión en gallego", buildGalician]]) {
   try {
     await step();
   } catch (e) {

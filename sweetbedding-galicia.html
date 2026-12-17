@@ -92,7 +92,7 @@ footer a{color:#8A7F74}
       <a class="logo" href="/" aria-label="MCS Representaciones, inicio"><img src="./images/logo-mcs-h.png" alt="MCS Representaciones" width="480" height="201"></a>
       <nav class="crumbs" aria-label="Migas de pan"><a href="/" data-gl="Inicio">Inicio</a> › <a href="/#marcas">Marcas</a> › SweetBedding</nav>
     </div>
-    <div class="eyebrow" data-gl="Marca representada · Descanso · Fabricación suíza">Marca representada · Descanso · Fabricación suiza</div>
+    <div class="eyebrow" data-gl="Marca representada · Descanso · Fabricante suízo">Marca representada · Descanso · Fabricante suizo</div>
     <h1 data-gl="SweetBedding en Galicia:&lt;br&gt;&lt;em&gt;colchóns e descanso&lt;/em&gt; para tendas">SweetBedding en Galicia:<br><em>colchones y descanso</em> para tiendas</h1>
     <p class="intro" data-gl="Son a axente comercial de SweetBedding para as tendas de mobles e de descanso da Coruña, Lugo, Ourense e Pontevedra.">Soy la agente comercial de SweetBedding para las tiendas de muebles y de descanso de A Coruña, Lugo, Ourense y Pontevedra.</p>
   </div>
@@ -104,7 +104,7 @@ footer a{color:#8A7F74}
   <section class="section">
     <img class="brandlogo" src="./images/logo-sweetbedding.png" alt="Logotipo de SweetBedding" width="868" height="159" loading="lazy">
     <h2 data-gl="Que é SweetBedding">Qué es SweetBedding</h2>
-    <p data-gl="SweetBedding é unha marca de descanso de fabricación suíza: colchóns artesanais de deseño anatómico en tres coleccións, máis somieres e almofadas.">SweetBedding es una marca de descanso de fabricación suiza: colchones artesanales de diseño anatómico en tres colecciones, más somieres y almohadas.</p>
+    <p data-gl="SweetBedding é un fabricante suízo de descanso: colchóns artesanais de deseño anatómico en tres coleccións, máis somieres e almofadas.">SweetBedding es un fabricante suizo de descanso: colchones artesanales de diseño anatómico en tres colecciones, más somieres y almohadas.</p>
     <p data-gl="Os colchóns van de 80 a 200 cm de ancho, en longos de 190 e 200 cm. O programa complétase con somieres articulados de motor silencioso, bases tapizadas e almofadas.">Los colchones van de 80 a 200 cm de ancho, en largos de 190 y 200 cm. El programa se completa con somieres articulados de motor silencioso, bases tapizadas y almohadas.</p>
     <p data-gl="As tres coleccións, modelo a modelo, están na &lt;a href=&quot;/novedad-sweetbedding.html&quot;&gt;ficha de SweetBedding&lt;/a&gt;.">Las tres colecciones, modelo a modelo, están en la <a href="/novedad-sweetbedding.html">ficha de SweetBedding</a>.</p>
     <div class="links">
@@ -148,7 +148,7 @@ footer a{color:#8A7F74}
     <ul>
       <li><a href="/normativa-mueble.html" data-gl="Normativa do moble 2026-2030: residuos, ecodeseño e químicos">Normativa del mueble 2026-2030: residuos, ecodiseño y químicos</a></li>
       <li><a href="/guia-tejidos-naturales.html" data-gl="Por que se engurran os tecidos naturais (liño, algodón, viscosa)">Por qué se arrugan los tejidos naturales (lino, algodón, viscosa)</a></li>
-      <li><a href="/feria-habitat-2026.html" data-gl="Feira Hábitat València 2026: fotos e vídeos das novidades">Feria Hábitat València 2026: fotos y vídeos de las novedades</a></li>
+      <li><a href="/balance-feria-habitat-2026.html" data-gl="Balance da Feira Hábitat València 2026">Balance de Feria Hábitat València 2026</a></li>
     </ul>
   </nav>
 </main>
@@ -160,7 +160,7 @@ footer a{color:#8A7F74}
 <script>
   // Mismo idioma que el sitio principal (Castellano / Galego)
   try{
-    if(localStorage.getItem("mcsLang")==="gl"){
+    if(/^\/gl(\/|$)/.test(location.pathname)){
       document.documentElement.lang="gl";
       document.title="SweetBedding en Galicia: colchóns e descanso | MCS";
       document.querySelectorAll("[data-gl]").forEach(function(el){el.innerHTML=el.getAttribute("data-gl")});

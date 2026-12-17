@@ -161,7 +161,7 @@
   <div class="summary">
     <div class="eyebrow" data-gl="Bidea en Galicia, con MCS Representaciones">Bidea en Galicia, con MCS Representaciones</div>
     <p data-gl="En MCS Representaciones achégoche Treku en Galicia para tendas de mobles, interioristas e decoradores. Porque unha libraría ou un aparador non se escolle só por unha foto. <em>Escóllese tocando a madeira, probando o tirador, vendo como cae a luz sobre o cristal fumé e imaxinando a casa que vai vivir arredor.</em>">En MCS Representaciones te acerco Treku en Galicia para tiendas de muebles, interioristas y decoradores. Porque una librería o un aparador no se elige solo por una foto. <em>Se elige tocando la madera, probando el tirador, viendo cómo cae la luz sobre el cristal fumé e imaginando la casa que va a vivir alrededor.</em></p>
-    <p style="margin-top:14px" data-gl="Ensinámosche Bidea na túa tenda ou no teu proxecto? Escríbenos e concertamos visita."><strong>¿Te enseñamos Bidea en tu tienda o en tu proyecto? Escríbenos y concertamos visita.</strong></p>
+    <p style="margin-top:14px" data-gl="Ensínoche Bidea na túa tenda ou no teu proxecto? Escríbeme e concertamos visita."><strong>¿Te enseño Bidea en tu tienda o en tu proyecto? Escríbeme y concertamos visita.</strong></p>
     <a class="cta" href="https://wa.me/34619620363" target="_blank" rel="noopener noreferrer" data-gl="Escribir por WhatsApp">Escribir por WhatsApp</a>
   </div>
   <p class="src" data-gl="Fonte: blog de Divinity Muebles, 12 de decembro de 2026.">Fuente: blog de Divinity Muebles, 12 de diciembre de 2026.</p>
@@ -183,7 +183,7 @@
 
 <script>
   try{
-    if(localStorage.getItem("mcsLang")==="gl"){
+    if(/^\/gl(\/|$)/.test(location.pathname)){
       document.documentElement.lang="gl";
       document.title="Bidea de Treku | Librarías e aparadores modulares en Galicia";
       document.querySelectorAll("[data-gl]").forEach(function(el){el.innerHTML=el.getAttribute("data-gl")});
