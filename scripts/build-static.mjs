@@ -183,6 +183,7 @@ const GL_PAGES = [
   "balance-feria-habitat-2026.html",
   "agenda-ferias-2027.html",
   "bidea-treku.html",
+  "representante-muebles-galicia.html", "representante-sofas-galicia.html", "representante-colchones-galicia.html",
 ];
 const GL_INDEX = {
   title: "Axente comercial de mobles en Galicia: MCS Representaciones",
@@ -244,12 +245,14 @@ function toGalician(doc, file, title, desc, glSet) {
           it.item = toGl(it.item);
           it.name = i > 0 && i === all.length - 1 ? h1 || it.name : CRUMB_GL[it.name] || it.name;
         });
-      } else if (["WebPage", "Article", "CollectionPage"].includes(n["@type"])) {
-        n.inLanguage = "gl";
+      } else if (["WebPage", "Article", "CollectionPage", "Service"].includes(n["@type"])) {
+        if (n["@type"] !== "Service") n.inLanguage = "gl";
         for (const k of ["@id", "url", "mainEntityOfPage"]) if (n[k]) n[k] = toGl(n[k]);
         if (n.headline) n.headline = h1 || n.headline;
         if (n.name && title) n.name = title.split(" | ")[0];
-        if (desc) n.description = desc;
+        if (desc) n.description = n["@type"] === "Service" ? doc.querySelector(".intro")?.textContent.trim() || desc : desc;
+        if (n.mainEntity?.["@id"]) n.mainEntity["@id"] = toGl(n.mainEntity["@id"]);
+        if (n["@type"] === "Service" && n.audience?.audienceType) n.audience.audienceType = "Profesionais do mobiliario";
       }
     }
     sc.textContent = JSON.stringify(ld);
@@ -290,9 +293,12 @@ async function buildGalician() {
     const doc = dom.window.document;
     // Se aplica el texto gallego y se retira el atributo, para que el script de la página no lo vuelva a pisar.
     doc.querySelectorAll("[data-gl]").forEach((el) => { el.innerHTML = el.getAttribute("data-gl"); el.removeAttribute("data-gl"); el.removeAttribute("data-es"); });
+    doc.querySelectorAll("[data-gl-alt]").forEach((el) => { el.setAttribute("alt", el.getAttribute("data-gl-alt")); el.removeAttribute("data-gl-alt"); });
+    doc.querySelectorAll("[data-gl-href]").forEach((el) => { el.setAttribute("href", el.getAttribute("data-gl-href")); el.removeAttribute("data-gl-href"); });
     const t = src.match(/document\.title\s*=\s*("(?:[^"\\]|\\.)*")/);
     const d = doc.querySelector('meta[name="description"]')?.getAttribute("data-gl-content");
-    toGalician(doc, file, t ? JSON.parse(t[1]) : null, d, glSet);
+    const glTitle = doc.querySelector("title")?.getAttribute("data-gl-title") || (t ? JSON.parse(t[1]) : null);
+    toGalician(doc, file, glTitle, d, glSet);
     if (file === "catalogo.html") {
       for (const b of BRANDS) doc.querySelectorAll(`.card[data-brand="${b.key}"] img`).forEach((img) => img.setAttribute("alt", `${b.label}: ${b.catGl} para tendas en Galicia`));
     }
