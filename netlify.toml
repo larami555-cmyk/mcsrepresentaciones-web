@@ -100,3 +100,9 @@
   for = "/NOTES_TARIFAS_MAYOR.md"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Los módulos de portada incluyen una huella del contenido: seguro cachearlos.
+[[headers]]
+  for = "/assets/mcs-home/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -16,6 +16,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import {createHash} from "node:crypto";
 
 const ROOT = process.cwd();
 const STRICT = process.env.CONTEXT === "deploy-preview" || process.argv.includes("--strict");
@@ -70,7 +71,7 @@ async function renderApp(src, lang) {
 }
 
 async function buildIndex() {
-  const src = read("index.html");
+  const src = optimizeHomeSource(read("index.html"));
   const { html, h1 } = await renderApp(src, "es");
   INDEX_SRC = src;
   write("index.html", src.replace(EMPTY_ROOT, `<div id="root">${html}</div>`));
@@ -320,9 +321,146 @@ async function buildGalician() {
   console.log(`[static] gl/: ${done.length} páginas en gallego, con hreflang y sitemap`);
 }
 
+// ---------------------------------------------------------------- optimización de portada y metadatos
+// Se conserva la fuente original y su proceso de prerenderizado; React sigue
+// funcionando en el navegador. Los cambios se aplican antes del pintado estático.
+function optimizeHomeSource(src) {
+  // La carga diferida debe mantenerse: antes se forzaba eager tras 1,2 s.
+  src = src.replace(/  \/\/ Con la página ya cargada,[\s\S]*?\n  \}\);\n(?=  if\(!initReveal\(\)\))/, "");
+  // El contenido principal debe verse desde el primer pintado, sin esperar al observer.
+  src = src.replace("'#inicio, #quien-soy, #test-marca, #marcas, #servicios, #novedades, footer#contacto'", "'#quien-soy, #test-marca, #marcas, #servicios, #novedades, footer#contacto'");
+  src = src.replace(/loading:"lazy",/g, 'loading:"lazy",decoding:"async",');
+  if (!src.includes('link:"./balance-feria-habitat-2026.html"')) {
+    const anchor = '{id:"sweetbedding-feria",';
+    if (!src.includes(anchor)) throw new Error("No se encontró la sección Novedades para enlazar el balance de Hábitat");
+    const news = {id:"balance-habitat-2026",dia:"2026-10-02",fecha:"Ferias",fechaGl:"Feiras",titulo:"Balance de Feria Hábitat València 2026",tituloGl:"Balance da Feira Hábitat València 2026",desc:"Un balance de la feria y de los encuentros con los profesionales que visitaron las marcas representadas.",descGl:"Un balance da feira e dos encontros cos profesionais que visitaron as marcas representadas.",cover:1,link:"./balance-feria-habitat-2026.html",linkLabel:"Leer el balance de Hábitat",linkLabelGl:"Ler o balance de Hábitat"};
+    src = src.replace(anchor, JSON.stringify(news)+","+anchor);
+  }
+  // Contacto comercial que ya aparece en la propia web. Facebook se asocia a la fundadora.
+  src = src.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (whole, json) => {
+    const ld = JSON.parse(json);
+    const business = ld["@graph"]?.find(n => n["@type"] === "ProfessionalService");
+    if (!business) throw new Error("Datos de negocio no encontrados");
+    business.email = "mcsrepresentaciones@gmail.com";
+    if (business.founder) {
+      business.founder.sameAs = [...new Set([...(business.founder.sameAs || []), "https://www.facebook.com/MCarmen.Sanchez.792"])];
+    }
+    return '<script type="application/ld+json">'+JSON.stringify(ld)+'</script>';
+  });
+  return src;
+}
+
+// En la publicación se extrae el módulo JS a un recurso con huella de contenido.
+// El HTML estático incluye toda la portada; el módulo es reutilizable entre ES y GL.
+function externalizeHome() {
+  const pattern = /<script type="module">([\s\S]*?)<\/script>/;
+  for (const file of ["index.html", "gl/index.html"]) {
+    if (!fs.existsSync(path.join(ROOT,file))) continue;
+    const before = read(file);
+    const match = before.match(pattern);
+    if (!match) throw new Error(file + ": no se encuentra el módulo inline");
+    const js = match[1];
+    const hash = createHash("sha256").update(js).digest("hex").slice(0,20);
+    const name = "assets/mcs-home/app-"+hash+".js";
+    fs.mkdirSync(path.join(ROOT,"assets/mcs-home"),{recursive:true});
+    write(name,js);
+    const after = before.replace(pattern,'<script type="module" src="/'+name+'"></script>');
+    write(file,after);
+    console.log("[static] "+file+" HTML: "+Buffer.byteLength(before)+" -> "+Buffer.byteLength(after)+" bytes; JS: "+Buffer.byteLength(js)+" bytes, separado y cacheable");
+  }
+}
+
+// Autoría y fecha que ya constan en Article, ahora visibles, sin inventar fechas.
+async function buildArticleBylines() {
+  const {JSDOM,VirtualConsole} = await import("jsdom");
+  const format = (lang,date) => new Intl.DateTimeFormat(lang,{dateStyle:"long",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"));
+  let count = 0;
+  for (const file of GL_PAGES) {
+    if (!fs.existsSync(path.join(ROOT,file))) continue;
+    const src = read(file);
+    if (!src.includes('"Article"')) continue;
+    const dom = new JSDOM(src,{virtualConsole:new VirtualConsole()});
+    const doc = dom.window.document;
+    let article;
+    for (const sc of doc.querySelectorAll('script[type="application/ld+json"]')) {
+      const ld = JSON.parse(sc.textContent);
+      article = (ld["@graph"] || [ld]).find(n => n["@type"] === "Article");
+      if (article?.author?.name && /^\d{4}-\d{2}-\d{2}$/.test(article.datePublished || "")) {
+        const h1 = doc.querySelector("h1");
+        if (!h1 || doc.querySelector(".mcs-article-byline")) break;
+        const byline = doc.createElement("p");
+        byline.className = "mcs-article-byline";
+        byline.style.cssText = "font-size:.875rem;line-height:1.55;margin:.8rem 0 1.15rem;color:inherit;opacity:.82";
+        const a = doc.createElement("a");
+        a.href = article.author["@type"]==="Person" && /MCarmen Sánchez/i.test(article.author.name) ? "/#quien-soy" : "/";
+        a.textContent = article.author.name;
+        const label = doc.createElement("span");
+        label.textContent = "Publicado el";
+        label.dataset.gl = "Publicado o";
+        const date = doc.createElement("time");
+        date.dateTime = article.datePublished;
+        date.textContent = format("es-ES",article.datePublished);
+        date.dataset.gl = format("gl-ES",article.datePublished);
+        byline.append(a," · ",label," ",date);
+        h1.after(byline);
+        if (a.getAttribute("href")==="/#quien-soy") article.author.url=SITE+"/#quien-soy";
+        sc.textContent=JSON.stringify(ld);
+        write(file,dom.serialize());
+        count++;
+        break;
+      }
+    }
+    dom.window.close();
+  }
+  console.log("[static] autoría y fecha visibles en "+count+" artículos");
+}
+
+// Tarjetas 1200 x 630 para compartir. La foto original se encaja completa en
+// un área de la composición: no se corta, deforma ni modifica el archivo original.
+async function buildBrandSocialCards() {
+  const sharp = (await import("sharp")).default;
+  const {JSDOM,VirtualConsole} = await import("jsdom");
+  const brands = [
+    ["treku-galicia.html","Treku","Mobiliario"],
+    ["baixmoduls-galicia.html","Baixmoduls","Mobiliario modular"],
+    ["tobisa-galicia.html","Tobisa","Mobiliario a medida"],
+    ["essenzia-dormire-galicia.html","Essenzia Dormire","Colchones y descanso"],
+    ["sweetbedding-galicia.html","SweetBedding","Colchones y descanso"],
+    ["tapizados-mayor-galicia.html","Tapizados Mayor","Sofás y tapicería"],
+    ["kingsofa-galicia.html","KingSofá","Sofás"]
+  ];
+  const bg = "#F2EBDF";
+  fs.mkdirSync(path.join(ROOT,"images/og-marcas"),{recursive:true});
+  const logo = await sharp(path.join(ROOT,"images/logo-mcs-h.png")).resize({width:220,height:105,fit:"inside",withoutEnlargement:false}).png().toBuffer();
+  for (const [file,brand,category] of brands) {
+    const src = read(file);
+    const dom = new JSDOM(src,{virtualConsole:new VirtualConsole()});
+    const doc=dom.window.document;
+    const image=doc.querySelector('meta[property="og:image"]')?.content;
+    const rel=new URL(image).pathname.slice(1);
+    const photo=await sharp(path.join(ROOT,rel)).rotate().resize({width:650,height:574,fit:"inside",withoutEnlargement:true}).toBuffer({resolveWithObject:true});
+    const x=520+Math.floor((650-photo.info.width)/2), y=28+Math.floor((574-photo.info.height)/2);
+    const title = '<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><rect x="36" y="221" width="72" height="3" fill="#A66648"/><text x="36" y="280" fill="#282421" font-family="Georgia,serif" font-size="46" font-weight="bold">'+esc(brand)+'</text><text x="36" y="329" fill="#51483E" font-family="Arial,sans-serif" font-size="26">'+esc(category)+'</text><text x="36" y="374" fill="#51483E" font-family="Arial,sans-serif" font-size="25">Representación en Galicia</text><text x="36" y="474" fill="#85543F" font-family="Arial,sans-serif" font-size="20" font-weight="bold">SOLO PROFESIONALES · B2B</text><text x="36" y="548" fill="#51483E" font-family="Arial,sans-serif" font-size="20">mcsrepresentaciones.es</text></svg>';
+    const out="images/og-marcas/"+file.replace(/\.html$/,".jpg");
+    await sharp({create:{width:1200,height:630,channels:3,background:bg}})
+      .composite([{input:Buffer.from(title),top:0,left:0},{input:logo,left:36,top:65},{input:photo.data,left:x,top:y}])
+      .jpeg({quality:86,mozjpeg:true}).toFile(path.join(ROOT,out));
+    const meta=await sharp(path.join(ROOT,out)).metadata();
+    if (meta.width!==1200 || meta.height!==630) throw new Error("Tarjeta social incorrecta: "+file);
+    setMeta(doc,'meta[property="og:image"],meta[name="twitter:image"]',SITE+"/"+out);
+    setMeta(doc,'meta[property="og:image:width"]',"1200");
+    setMeta(doc,'meta[property="og:image:height"]',"630");
+    const alt=doc.querySelector('meta[property="og:image:alt"]');
+    if (alt) alt.content=brand+" · "+category+" en Galicia · MCS Representaciones";
+    write(file,dom.serialize());
+    dom.window.close();
+  }
+  console.log("[static] 7 tarjetas sociales de marca 1200×630");
+}
+
 // ---------------------------------------------------------------- ejecución
 let failed = false;
-for (const [name, step] of [["portada", buildIndex], ["catálogo", buildCatalog], ["fotos ligeras", buildThumbs], ["versión en gallego", buildGalician]]) {
+for (const [name, step] of [["portada", buildIndex], ["catálogo", buildCatalog], ["fotos ligeras", buildThumbs], ["autoría y fechas", buildArticleBylines], ["tarjetas para compartir", buildBrandSocialCards], ["versión en gallego", buildGalician], ["módulo JS externo", externalizeHome]]) {
   try {
     await step();
   } catch (e) {
