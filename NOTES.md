@@ -326,3 +326,12 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 - **Menú:** por debajo de 1280 px se usa el desplegable.
 - **Fotos ligeras:** el build genera copias WebP en `/images/mini/` con `sharp`; no se suben al repositorio.
 - **Test «¿Qué marca encaja en tu tienda?»:** sección `#test-marca` de la portada, antes de Marcas, con botón en el hero. Inicio en `index.html` (`mcsTest`), preguntas, puntuación y WhatsApp en `test-marca.js` (ES y GL). No cambiar preguntas ni puntuaciones sin que lo pida MCarmen. Regla añadida el 17/12/2026: si sale el descanso en las respuestas, Essenzia Dormire se recomienda siempre; si no es principal ni alternativa, se añade como tercera marca. Pestañas "Solo descanso" (Essenzia Dormire y SweetBedding) y "Solo tapicería" (Tapizados Mayor y KingSofá), sin preguntas. Antes de la primera pregunta se pide la provincia: Tapizados Mayor no se recomienda en A Coruña ni en Lugo (`MAYOR_EN` en `test-marca.js`), tampoco en "Solo tapicería".
+
+## Renovación de cara a 2027 (19/12/2026)
+
+- **Bloque de suscripción (#newsletter)** en dorado: fondo crema con borde dorado, etiqueta "Newsletter gratuita" con punto que late e icono de sobre; botón dorado con brillo que pasa por encima y flecha (al pasar el ratón se vuelve negro). Los estados `:hover` llevan `#newsletter` delante porque el build antepone `#root` a `.mcs-nl-btn` y, si no, pierden en prioridad.
+- **Botón flotante "Fotos" (#mcs-catalogo-btn)**: en móvil se oculta mientras #newsletter está en pantalla (clase `html.nl-on`, puesta con un IntersectionObserver en un script justo debajo del botón), igual que ya se hacía con el test (`html.mt-on`).
+- **Logo de las páginas interiores**: ahora es `/images/logo-mcs-h-transparente.webp` (960×353, fondo transparente, hecho a partir del logo en alta resolución). Ruta absoluta para que también cargue desde /gl/. Los emails y la imagen para compartir de build-static.mjs siguen usando `logo-mcs-h.png` (con fondo), a propósito: en correo con modo oscuro la palabra negra no se vería.
+- **Página de sofás**: Tapizados Mayor va primero y KingSofá después, con fotos propias `images/foto-sofas-mayor.webp` y `images/foto-sofas-kingsofa.webp`.
+- **Fotos de marcas en portada**: `images/portada/marca-<id>-2027.webp` (zoom 1). Las antiguas `foto-<marca>.webp` siguen en el repo sin usarse en la portada.
+- **Etiqueta de las tarjetas**: "Colección 2027".

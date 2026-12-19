@@ -326,7 +326,7 @@ def page(b):
 <header>
   <div class="wrap">
     <div class="header-top">
-      <a class="logo" href="/" aria-label="MCS Representaciones, inicio"><img src="./images/logo-mcs-h.png" alt="MCS Representaciones" width="480" height="201"></a>
+      <a class="logo" href="/" aria-label="MCS Representaciones, inicio"><img src="/images/logo-mcs-h-transparente.webp" alt="MCS Representaciones" width="960" height="353"></a>
       <nav class="crumbs" aria-label="Migas de pan"><a href="/" data-gl="Inicio">Inicio</a> › <a href="/#marcas">Marcas</a> › {e(name)}</nav>
     </div>
     {bi("div", "Marca representada · " + b["tag"][0], "Marca representada · " + b["tag"][1], "eyebrow")}
