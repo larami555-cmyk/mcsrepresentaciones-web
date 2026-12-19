@@ -35,5 +35,11 @@
 /gl/feria-habitat-2026.html   /gl/balance-feria-habitat-2026.html   301!
 /gl/balance-feria-habitat-2026   /gl/balance-feria-habitat-2026.html   301!
 /gl/catalogo   /gl/catalogo.html   301!
+/representante-muebles-galicia   /representante-muebles-galicia.html   301!
+/gl/representante-muebles-galicia   /gl/representante-muebles-galicia.html   301!
+/representante-sofas-galicia   /representante-sofas-galicia.html   301!
+/gl/representante-sofas-galicia   /gl/representante-sofas-galicia.html   301!
+/representante-colchones-galicia   /representante-colchones-galicia.html   301!
+/gl/representante-colchones-galicia   /gl/representante-colchones-galicia.html   301!
 # Versión en gallego: lo que no exista dentro de /gl/ (imágenes, fuentes, páginas sin traducir) se sirve desde la raíz
 /gl/*   /:splat   200
