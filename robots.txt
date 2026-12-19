@@ -1,3 +1,8 @@
+# Rastreador de búsqueda de OpenAI (resultados en ChatGPT Search)
+User-agent: OAI-SearchBot
+Allow: /
+
+# Resto de rastreadores
 User-agent: *
 Allow: /
 
