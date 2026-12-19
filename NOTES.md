@@ -326,3 +326,16 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 - **Menú:** por debajo de 1280 px se usa el desplegable.
 - **Fotos ligeras:** el build genera copias WebP en `/images/mini/` con `sharp`; no se suben al repositorio.
 - **Test «¿Qué marca encaja en tu tienda?»:** sección `#test-marca` de la portada, antes de Marcas, con botón en el hero. Inicio en `index.html` (`mcsTest`), preguntas, puntuación y WhatsApp en `test-marca.js` (ES y GL). No cambiar preguntas ni puntuaciones sin que lo pida MCarmen. Regla añadida el 17/12/2026: si sale el descanso en las respuestas, Essenzia Dormire se recomienda siempre; si no es principal ni alternativa, se añade como tercera marca. Pestañas "Solo descanso" (Essenzia Dormire y SweetBedding) y "Solo tapicería" (Tapizados Mayor y KingSofá), sin preguntas. Antes de la primera pregunta se pide la provincia: Tapizados Mayor no se recomienda en A Coruña ni en Lugo (`MAYOR_EN` en `test-marca.js`), tampoco en "Solo tapicería".
+
+## Auditoría SEO / GEO / AIO / AEO / SXO (19/12/2026)
+
+Rama `seo/aeo-faq-20261219`.
+- **Preguntas frecuentes en la portada:** sección `#preguntas` antes del pie (6 preguntas, `<details>`), textos en `mcsI18n.es/gl` → `faqEyebrow`, `faqTitulo`, `faq:[[pregunta, respuesta], …]`. Estilos `.mcs-faq-*` en el `<style>` de `.mcs-specialties`. No inventar datos (pedido mínimo, plazos…) sin que los dé MCarmen.
+- **Preguntas frecuentes en las 7 páginas de marca:** función `faq()` de `scripts/build_brand_pages.py` (4 preguntas por marca; respeta `zona`, así que Tapizados Mayor dice Ourense y Pontevedra).
+- **FAQPage automático:** el paso `buildFaqSchema` de `build-static.mjs` lee las preguntas visibles (`.mcs-faq-item` o `.faq` con `h3` + `p`) de la portada, las páginas de `GL_PAGES` y sus versiones `/gl/`, y añade el FAQPage en el idioma de cada página. No escribir FAQPage a mano: basta con poner el HTML de las preguntas.
+- **App de la portada en archivo aparte:** el paso `buildAppFile` saca el `<script type="module">` de `index.html` y `gl/index.html` a `/app-<hash>.js` (caché de un año en `netlify.toml`). El HTML de la portada baja de ~436 KB a ~160 KB. En el repo, `index.html` sigue con el script dentro (lo necesita `renderApp`). `app-*.js` y `gl/` están en `.gitignore`.
+- **Firma y fecha visibles en los 6 artículos** (`<p class="byline">`, ES/GL, enlace a `/#quien-soy`) y `author` con `url`, `jobTitle` y `sameAs` (LinkedIn). Artículo nuevo: copiar esa línea y su regla `.byline`.
+- **Imágenes para compartir 1200×630** en `images/og/` (marcas, especialidades, SweetBedding, Bidea, balance de feria). Las páginas de marca las usan si existe `images/og/<id>.jpg`. Marca nueva: generar su recorte.
+- `founder` del JSON-LD con `@id`, `jobTitle`, `url` y Facebook en `sameAs`.
+- **Se deja como está a propósito:** el correo sigue fuera del JSON-LD de la portada (decisión anti-spam del 16/11).
+- **Pendiente de MCarmen:** reseñas en la ficha de Google, 2-3 testimonios reales de tiendas (nombre, ciudad, frase) y confirmar el dato «+230 tiendas activas».

@@ -319,9 +319,60 @@ async function buildGalician() {
   console.log(`[static] gl/: ${done.length} páginas en gallego, con hreflang y sitemap`);
 }
 
+// ---------------------------------------------------------------- preguntas frecuentes (FAQPage)
+// Lee las preguntas visibles de cada página (portada: .mcs-faq-item; resto: .faq con h3 + p) y añade
+// su FAQPage en el idioma de la página. Así el marcado siempre coincide con lo que se ve.
+async function buildFaqSchema() {
+  const { JSDOM, VirtualConsole } = await import("jsdom");
+  const files = ["index.html", ...GL_PAGES].flatMap((f) => [f, "gl/" + f]).filter((f) => fs.existsSync(path.join(ROOT, f)));
+  let n = 0;
+  for (const file of files) {
+    const src = read(file);
+    if (src.includes('"FAQPage"')) continue;
+    const doc = new JSDOM(src, { virtualConsole: new VirtualConsole() }).window.document;
+    const clean = (el) => el?.textContent.replace(/\s+/g, " ").trim();
+    const qa = [...doc.querySelectorAll(".mcs-faq-item, .faq")]
+      .map((it) => [clean(it.querySelector(".mcs-faq-q, h3, summary")), clean(it.querySelector(".mcs-faq-a, p"))])
+      .filter(([q, a]) => q && a);
+    if (!qa.length) continue;
+    const ld = {
+      "@context": "https://schema.org", "@type": "FAQPage",
+      inLanguage: file.startsWith("gl/") ? "gl" : "es",
+      mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    };
+    const tag = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`;
+    write(file, src.replace("</head>", tag + "</head>"));
+    n++;
+  }
+  console.log(`[static] FAQPage: ${n} páginas con preguntas frecuentes`);
+}
+
+// ---------------------------------------------------------------- app de la portada en archivo aparte
+// El código de la app (~260 KB) iba dentro del HTML de la portada. Se saca a /app-<hash>.js para que el
+// HTML pese menos (se pinta antes) y el navegador guarde el script en caché entre visitas.
+// El repositorio no cambia: index.html sigue llevando el script dentro (lo necesita renderApp).
+async function buildAppFile() {
+  const { createHash } = await import("node:crypto");
+  const RE = /<script type="module">([\s\S]*?)<\/script>/;
+  const files = ["index.html", "gl/index.html"].filter((f) => fs.existsSync(path.join(ROOT, f)));
+  let code = null, name = null;
+  for (const file of files) {
+    const src = read(file);
+    const m = src.match(RE);
+    if (!m) throw new Error(`${file}: no encuentro el script de la app`);
+    if (code === null) {
+      code = m[1];
+      name = `app-${createHash("sha256").update(code).digest("hex").slice(0, 10)}.js`;
+      write(name, code);
+    } else if (m[1] !== code) throw new Error(`${file}: el script de la app no coincide con el de la portada`);
+    write(file, src.replace(RE, () => `<script type="module" src="/${name}"></script>`));
+  }
+  console.log(`[static] app: ${name} (${Math.round(code.length / 1024)} KB) fuera del HTML de ${files.length} páginas`);
+}
+
 // ---------------------------------------------------------------- ejecución
 let failed = false;
-for (const [name, step] of [["portada", buildIndex], ["catálogo", buildCatalog], ["fotos ligeras", buildThumbs], ["versión en gallego", buildGalician]]) {
+for (const [name, step] of [["portada", buildIndex], ["catálogo", buildCatalog], ["fotos ligeras", buildThumbs], ["versión en gallego", buildGalician], ["preguntas frecuentes", buildFaqSchema], ["app en archivo aparte", buildAppFile]]) {
   try {
     await step();
   } catch (e) {

@@ -11,6 +11,12 @@
 [functions]
   node_bundler = "esbuild"
 
+# Script de la app de portada: el nombre cambia con cada versión (hash), así que puede guardarse un año.
+[[headers]]
+  for = "/app-*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/crm/*"
   [headers.values]

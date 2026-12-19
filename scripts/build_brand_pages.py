@@ -191,6 +191,7 @@ main{padding:48px 0 40px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-block;padding:13px 22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-decoration:none;border:1px solid #121212;color:#121212;background:transparent}
 .btn.dark{background:#121212;color:#fff}
+.faq{padding:18px 0;border-bottom:1px solid #E5D8C8}.faq:last-child{border-bottom:0}.faq h3{font-family:Inter,Arial,sans-serif;font-size:17px;font-weight:600;line-height:1.4;margin:0 0 8px}.faq p{margin:0}
 .cta{background:#181410;color:#EDE8E0;padding:32px 36px;margin-top:36px;border-radius:2px}
 .cta .eyebrow{color:#D9A56B;margin-bottom:12px}
 .cta p{font-size:15.5px;line-height:1.65;color:#EDE8E0;max-width:600px;margin-bottom:20px}
@@ -256,6 +257,27 @@ def gallery(b):
     return '    <div class="gal">\n' + "\n".join(out) + "\n    </div>\n"
 
 
+def faq(b, prov_es, prov_gl, donde_es, donde_gl):
+    """Preguntas frecuentes de la página de marca (ES/GL). El build añade el FAQPage a partir de este HTML."""
+    name = b["name"]
+    fit_es = "Encaja" + b["fit"][0].split(". Encaja")[1]
+    fit_gl = "Encaixa" + b["fit"][1].split(". Encaixa")[1]
+    qa = [
+        (f"¿Quién representa a {name} en Galicia?", f"Quen representa {name} en Galicia?",
+         f"MCarmen Sánchez, de MCS Representaciones (Cambre, A Coruña). Llevo {name} {prov_es} y atiendo a las tiendas en persona.",
+         f"MCarmen Sánchez, de MCS Representaciones (Cambre, A Coruña). Levo {name} {prov_gl} e atendo as tendas en persoa."),
+        (f"¿Cómo puedo vender {name} en mi tienda?", f"Como podo vender {name} na miña tenda?",
+         f"Escríbeme por WhatsApp al 619 620 363 con el nombre de tu comercio y tu localidad. Concertamos una visita, vemos tu exposición y te dejo catálogos y tarifas profesionales.",
+         f"Escríbeme por WhatsApp ao 619 620 363 co nome do teu comercio e a túa localidade. Concertamos unha visita, vemos a túa exposición e déixoche catálogos e tarifas profesionais."),
+        (f"¿A qué tipo de tienda le encaja {name}?", f"A que tipo de tenda lle encaixa {name}?", fit_es, fit_gl),
+        (f"¿Puedo comprar {name} como particular a través de ti?", f"Podo mercar {name} como particular a través de ti?",
+         "No. Trabajo únicamente con tiendas y profesionales (comercios de mueble, colchonerías, decoradores e interioristas).",
+         "Non. Traballo unicamente con tendas e profesionais (comercios de moble, colchoarías, decoradores e interioristas)."),
+    ]
+    items = "".join(f'    <div class="faq">{bi("h3", qe, qg)}{bi("p", ae, ag)}</div>\n' for qe, qg, ae, ag in qa)
+    return f'  <section class="section" id="preguntas">\n    {bi("h2", f"Preguntas frecuentes sobre {name}", f"Preguntas frecuentes sobre {name}")}\n{items}  </section>\n'
+
+
 def page(b):
     name, (cat_es, cat_gl) = b["name"], b["cat"]
     url = f"{SITE}/{b['slug']}.html"
@@ -273,6 +295,9 @@ def page(b):
     desc = f"Agente comercial de {name} en Galicia. {cat_es[0].upper() + cat_es[1:]} para tiendas de {z_es}: catálogos, tarifas y visitas."
     desc_gl = f"Axente comercial de {name} en Galicia. {cat_gl[0].upper() + cat_gl[1:]} para tendas {z_gl}: catálogos, tarifas e visitas."
     pw, ph = img_size(os.path.join(ROOT, b["photo"]))
+    # Imagen para compartir (WhatsApp, LinkedIn…): recorte 1200×630 en images/og/<id>.jpg si existe.
+    og = f"images/og/{b['id']}.jpg" if os.path.exists(os.path.join(ROOT, f"images/og/{b['id']}.jpg")) else b["photo"]
+    ow, oh = img_size(os.path.join(ROOT, og))
     wa_es = WA + urllib.parse.quote(f"Hola MCarmen, tengo una tienda {donde_es} y me interesa {name}.")
     wa_gl_text = f"Ola MCarmen, teño unha tenda {donde_gl} e interésame {name}."
     ld = {"@context": "https://schema.org", "@graph": [
@@ -308,14 +333,14 @@ def page(b):
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{url}">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="{SITE}/{b['photo']}">
-  <meta property="og:image:width" content="{pw}">
-  <meta property="og:image:height" content="{ph}">
+  <meta property="og:image" content="{SITE}/{og}">
+  <meta property="og:image:width" content="{ow}">
+  <meta property="og:image:height" content="{oh}">
   <meta property="og:image:alt" content="{e(name)}: {e(cat_es)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(title_es)}">
   <meta name="twitter:description" content="{e(desc)}">
-  <meta name="twitter:image" content="{SITE}/{b['photo']}">
+  <meta name="twitter:image" content="{SITE}/{og}">
 <link rel="icon" type="image/png" sizes="32x32" href="./images/icon-32.png">
 <link rel="stylesheet" href="./fonts/fonts.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -363,6 +388,7 @@ def page(b):
         f"Traballo cliente a cliente e en persoa: vexo a túa exposición, comentamos que oco ten {name} nela e déixoche catálogos e tarifas actualizadas. Se hai unha incidencia, tes un número e unha cara.")}
   </section>
 
+{faq(b, prov_es, prov_gl, donde_es, donde_gl)}
   <div class="cta">
     {bi("div", f"¿Quieres {name} en tu tienda?", f"Queres {name} na túa tenda?", "eyebrow")}
     {bi("p", f"Si tienes una tienda {donde_es} y te interesa {name}, escríbeme y concertamos una visita para verlo sobre tu exposición.",
