@@ -1,5 +1,7 @@
 # Enlaces cortos a WhatsApp con el mensaje ya escrito (la dirección larga de wa.me queda fuera de la página)
 /whatsapp-blue-friday      https://wa.me/34619620363?text=Hola%20MCarmen%2C%20me%20interesa%20el%20Blue%20Friday%20de%20Essenzia%20Dormire   302
+/whatsapp-ayuda-co300c      https://wa.me/34619620363?text=Hola%20MCarmen%2C%20quiero%20renovar%20el%20mobiliario%20de%20mi%20tienda%20con%20la%20ayuda%20CO300C   302
+/whatsapp-ayuda-co300c-gl   https://wa.me/34619620363?text=Ola%20MCarmen%2C%20quero%20renovar%20o%20mobiliario%20da%20mi%C3%B1a%20tenda%20coa%20axuda%20CO300C   302
 /whatsapp-blue-friday-gl   https://wa.me/34619620363?text=Ola%20MCarmen%2C%20inter%C3%A9same%20o%20Blue%20Friday%20de%20Essenzia%20Dormire   302
 /suscribirse   /suscribirse.html   200
 /suscribete    /suscribirse.html   301
@@ -41,5 +43,7 @@
 /gl/representante-sofas-galicia   /gl/representante-sofas-galicia.html   301!
 /representante-colchones-galicia   /representante-colchones-galicia.html   301!
 /gl/representante-colchones-galicia   /gl/representante-colchones-galicia.html   301!
+/ayuda-co300c-2027   /ayuda-co300c-2027.html   301!
+/gl/ayuda-co300c-2027   /gl/ayuda-co300c-2027.html   301!
 # Versión en gallego: lo que no exista dentro de /gl/ (imágenes, fuentes, páginas sin traducir) se sirve desde la raíz
 /gl/*   /:splat   200

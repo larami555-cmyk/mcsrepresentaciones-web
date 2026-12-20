@@ -184,6 +184,7 @@ const GL_PAGES = [
   "balance-feria-habitat-2026.html",
   "agenda-ferias-2027.html",
   "bidea-treku.html",
+  "ayuda-co300c-2027.html",
   "representante-muebles-galicia.html", "representante-sofas-galicia.html", "representante-colchones-galicia.html",
   "interiorismo-contract-galicia.html", "asesoramiento-comercial-tiendas-muebles-galicia.html",
 ];

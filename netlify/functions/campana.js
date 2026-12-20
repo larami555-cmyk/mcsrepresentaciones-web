@@ -26,6 +26,12 @@ const CAMPANAS = {
     subject: 'Bidea de Treku: librerías y aparadores con personalidad propia',
     previewText: 'Descubre la nueva colección Bidea y apunta las ferias de 2027: Intergift, Milán, Yecla y Hábitat València.',
     file: '/email/bidea-treku.html'
+  },
+  'novedades-2027': {
+    name: 'Novedades para empezar 2027',
+    subject: 'Hasta un 80 % para renovar tu exposición y más novedades de 2027',
+    previewText: 'Ayuda CO300C, test de marcas, Colección 2027, Bidea de Treku y las ferias del año.',
+    file: '/email/novedades-2027.html'
   }
 };
 const SENDER = { name: 'MCS Representaciones', email: 'novedades@mcsrepresentaciones.es' };

@@ -335,3 +335,11 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 - **Página de sofás**: Tapizados Mayor va primero y KingSofá después, con fotos propias `images/foto-sofas-mayor.webp` y `images/foto-sofas-kingsofa.webp`.
 - **Fotos de marcas en portada**: `images/portada/marca-<id>-2027.webp` (zoom 1). Las antiguas `foto-<marca>.webp` siguen en el repo sin usarse en la portada.
 - **Etiqueta de las tarjetas**: "Colección 2027".
+
+## Ayuda CO300C 2027 y campaña de novedades (20/12/2026)
+
+- **Página** `ayuda-co300c-2027.html` (ES/GL con `data-gl`, en `GL_PAGES`, sitemap, 301 en `_redirects`, `llms.txt`). Reportaje aportado por MCarmen en PDF; cifras comprobadas con el extracto del DOG nº 242 (18/12/2026). Se genera con un script fuera del repo; si hay que cambiar textos, editar el HTML directamente (ES en el contenido, GL en `data-gl`). La firma y la fecha las pone el build (no añadir otra). Imagen para compartir: `images/og-ayuda-co300c-2027.jpg`.
+- WhatsApp con mensaje: `/whatsapp-ayuda-co300c` y `/whatsapp-ayuda-co300c-gl` (`_redirects`).
+- **Novedad** `ayuda-co300c-2027` la primera de `mcsNovedades` (portada nativa `cover:1`). Retirarla cuando cierre el plazo (un mes desde el 4/01/2027).
+- **Campaña Brevo** `novedades-2027`: reúne CO300C, test de marcas, Colección 2027 (fotos y vídeos desde el móvil), Bidea y catálogos Treku, y agenda de ferias. Correo `email/novedades-2027.html` (imágenes en `images/email/`), panel `enviar-campana-novedades.html` (noindex en `netlify.toml`), entrada en `netlify/functions/campana.js`.
+- Porcentajes con espacio duro (`80 %`) en títulos para que no se parta la cifra del símbolo.
