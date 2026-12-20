@@ -192,8 +192,11 @@ const GL_INDEX = {
   title: "Axente comercial de mobles en Galicia: MCS Representaciones",
   desc: "Axente comercial de mobles, tapicería e descanso para tendas en Galicia: Treku, Baixmoduls, Tobisa, Essenzia Dormire, SweetBedding, Tapizados Mayor, KingSofá.",
 };
-const esUrl = (f) => SITE + "/" + (f === "index.html" ? "" : f);
-const glUrl = (f) => SITE + "/gl/" + (f === "index.html" ? "" : f);
+// Dirección oficial: sin ".html" (las versiones con .html redirigen con 301 en _redirects).
+const slug = (f) => (f === "index.html" ? "" : f.replace(/\.html$/, ""));
+const esUrl = (f) => SITE + "/" + slug(f);
+const glUrl = (f) => SITE + "/gl/" + slug(f);
+const inGl = (glSet, p) => glSet.has(p) || glSet.has(p + ".html");
 // Recuerda el gallego para las páginas sin versión /gl/ (suscripción). El resto decide el idioma por la dirección.
 const FORCE_GL = '<script>try{localStorage.setItem("mcsLang","gl")}catch(e){}</script>';
 
@@ -226,7 +229,7 @@ function toGalician(doc, file, title, desc, glSet) {
     const [p, hash = ""] = href.split("#");
     const h = hash ? "#" + hash : "";
     if (p === "/" || p === "/index.html") a.setAttribute("href", "/gl/" + h);
-    else if (glSet.has(p.slice(1))) a.setAttribute("href", "/gl" + p + h);
+    else if (inGl(glSet, p.slice(1))) a.setAttribute("href", "/gl/" + slug(p.slice(1)) + h);
   });
   // Etiquetas de navegación para lectores de pantalla.
   doc.querySelectorAll("[aria-label]").forEach((el) => {
@@ -240,7 +243,8 @@ function toGalician(doc, file, title, desc, glSet) {
     const toGl = (u) => {
       if (typeof u !== "string" || !u.startsWith(SITE + "/")) return u;
       const [p, hash] = u.slice(SITE.length + 1).split("#");
-      return glSet.has(p || "index.html") ? glUrl(p || "index.html") + (hash ? "#" + hash : "") : u;
+      const f = p ? (glSet.has(p) ? p : p + ".html") : "index.html";
+      return glSet.has(f) ? glUrl(f) + (hash ? "#" + hash : "") : u;
     };
     for (const n of ld["@graph"] || []) {
       if (n["@type"] === "BreadcrumbList") {
@@ -331,10 +335,10 @@ function optimizeHomeSource(src) {
   // El contenido principal debe verse desde el primer pintado, sin esperar al observer.
   src = src.replace("'#inicio, #quien-soy, #test-marca, #marcas, #servicios, #novedades, footer#contacto'", "'#quien-soy, #test-marca, #marcas, #servicios, #novedades, footer#contacto'");
   src = src.replace(/loading:"lazy",/g, 'loading:"lazy",decoding:"async",');
-  if (!src.includes('link:"./balance-feria-habitat-2026.html"')) {
+  if (!src.includes('link:"./balance-feria-habitat-2026"')) {
     const anchor = '{id:"sweetbedding-feria",';
     if (!src.includes(anchor)) throw new Error("No se encontró la sección Novedades para enlazar el balance de Hábitat");
-    const news = {id:"balance-habitat-2026",dia:"2026-10-02",fecha:"Ferias",fechaGl:"Feiras",titulo:"Balance de Feria Hábitat València 2026",tituloGl:"Balance da Feira Hábitat València 2026",desc:"Un balance de la feria y de los encuentros con los profesionales que visitaron las marcas representadas.",descGl:"Un balance da feira e dos encontros cos profesionais que visitaron as marcas representadas.",cover:1,link:"./balance-feria-habitat-2026.html",linkLabel:"Leer el balance de Hábitat",linkLabelGl:"Ler o balance de Hábitat"};
+    const news = {id:"balance-habitat-2026",dia:"2026-10-02",fecha:"Ferias",fechaGl:"Feiras",titulo:"Balance de Feria Hábitat València 2026",tituloGl:"Balance da Feira Hábitat València 2026",desc:"Un balance de la feria y de los encuentros con los profesionales que visitaron las marcas representadas.",descGl:"Un balance da feira e dos encontros cos profesionais que visitaron as marcas representadas.",cover:1,link:"./balance-feria-habitat-2026",linkLabel:"Leer el balance de Hábitat",linkLabelGl:"Ler o balance de Hábitat"};
     src = src.replace(anchor, JSON.stringify(news)+","+anchor);
   }
   // Contacto comercial que ya aparece en la propia web. Facebook se asocia a la fundadora.

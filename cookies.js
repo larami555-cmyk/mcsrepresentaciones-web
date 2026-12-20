@@ -70,7 +70,7 @@
     hide(); css();
     var b = document.createElement("div");
     b.id = "mcs-ck"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Cookies");
-    b.innerHTML = '<div class="in"><p>' + T.txt + ' <a href="./privacidad.html#cookies">' + T.more + '</a></p><div class="bt"><button type="button" data-a="no">' + T.no + '</button><button type="button" data-a="ok">' + T.ok + '</button></div></div>';
+    b.innerHTML = '<div class="in"><p>' + T.txt + ' <a href="./privacidad#cookies">' + T.more + '</a></p><div class="bt"><button type="button" data-a="no">' + T.no + '</button><button type="button" data-a="ok">' + T.ok + '</button></div></div>';
     b.addEventListener("click", function (e) {
       var a = e.target && e.target.getAttribute && e.target.getAttribute("data-a");
       if (!a) return;
