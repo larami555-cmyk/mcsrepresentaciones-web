@@ -18,6 +18,9 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 def text(f): return open(f, encoding="utf-8", errors="ignore").read()
 
+# Direcciones que existen solo como redirección (enlaces cortos de WhatsApp, etc.)
+REDIRECTS = {l.split()[0] for l in open(os.path.join(ROOT, "_redirects"), encoding="utf-8") if l.strip() and not l.startswith("#")}
+
 # ---- internos ----
 internal_bad = []
 for f in PAGES:
@@ -31,7 +34,9 @@ for f in PAGES:
         if not p: continue
         path = p.lstrip("/") if p.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(f), p))
         if path in ("", "."): path = "index.html"   # "/" es la portada
-        if not os.path.exists(path): internal_bad.append((f, u))
+        if path.startswith("gl/"): path = path[3:] or "index.html"   # /gl/* se sirve desde la raíz
+        ok = os.path.exists(path) or os.path.exists(path + ".html") or ("/" + path) in REDIRECTS   # dirección oficial sin .html
+        if not ok: internal_bad.append((f, u))
 
 # ---- externos ----
 urls = set()

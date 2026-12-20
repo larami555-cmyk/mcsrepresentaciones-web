@@ -282,8 +282,8 @@
 
   // Pestañas: test completo, solo descanso, solo tapicería.
   var LINKS = {
-    essenzia:["essenzia-dormire-galicia.html","essenzia"], sweet:["sweetbedding-galicia.html","sweetbedding"],
-    mayor:["tapizados-mayor-galicia.html","mayor"], king:["kingsofa-galicia.html","kingsofa"]
+    essenzia:["essenzia-dormire-galicia","essenzia"], sweet:["sweetbedding-galicia","sweetbedding"],
+    mayor:["tapizados-mayor-galicia","mayor"], king:["kingsofa-galicia","kingsofa"]
   };
   var intro = null;
   function openTab(name){

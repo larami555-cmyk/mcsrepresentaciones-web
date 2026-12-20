@@ -57,8 +57,8 @@ BRANDS = [
             "Treku fabrica moble contemporáneo en Zarautz desde 1947 e exporta a máis de 50 países. Son pezas de autor en chapa natural, con acabados moi coidados: a calidade e o deseño ante todo."),
         p2=("Trabajo con los catálogos Living, Night, Systems y Contract, las colecciones Bidea, Lur y Tarte y las novedades News 27. Hay tarifa de hogar y tarifa de contract.",
             "Traballo cos catálogos Living, Night, Systems e Contract, as coleccións Bidea, Lur e Tarte e as novidades News 27. Hai tarifa de fogar e tarifa de contract."),
-        p3=("Las tiendas distribuidoras tienen además el configurador online DecoTreku: sirve para generar presupuestos, enviar pedidos y guardar proyectos con los precios de tu tarifa. En <a href=\"/balance-feria-habitat-2026.html\">Feria Hábitat València 2026</a> estuve con sus novedades.",
-            "As tendas distribuidoras teñen ademais o configurador en liña DecoTreku: serve para xerar orzamentos, enviar pedidos e gardar proxectos cos prezos da túa tarifa. Na <a href=\"/balance-feria-habitat-2026.html\">Feira Hábitat València 2026</a> estiven coas súas novidades."),
+        p3=("Las tiendas distribuidoras tienen además el configurador online DecoTreku: sirve para generar presupuestos, enviar pedidos y guardar proyectos con los precios de tu tarifa. En <a href=\"/balance-feria-habitat-2026\">Feria Hábitat València 2026</a> estuve con sus novedades.",
+            "As tendas distribuidoras teñen ademais o configurador en liña DecoTreku: serve para xerar orzamentos, enviar pedidos e gardar proxectos cos prezos da túa tarifa. Na <a href=\"/balance-feria-habitat-2026\">Feira Hábitat València 2026</a> estiven coas súas novidades."),
     ),
     dict(
         slug="baixmoduls-galicia",
@@ -105,8 +105,8 @@ BRANDS = [
             "Essenzia Dormire é un fabricante de descanso de Murcia: tecnoloxía de descanso premium certificada."),
         p2=("Trabajo con el Catálogo General, el catálogo Magnifique, el modelo Springcool 2.0 y la carta de Telas 2026.",
             "Traballo co Catálogo Xeral, o catálogo Magnifique, o modelo Springcool 2.0 e a carta de Teas 2026."),
-        p3=("En <a href=\"/balance-feria-habitat-2026.html\">Feria Hábitat València 2026</a> estuve con sus novedades. Y si un cliente te pregunta por las arrugas de una funda, te servirá la <a href=\"/guia-tejidos-naturales.html\">guía de tejidos naturales</a>.",
-            "Na <a href=\"/balance-feria-habitat-2026.html\">Feira Hábitat València 2026</a> estiven coas súas novidades. E se un cliente che pregunta polas engurras dunha funda, serviráche a <a href=\"/guia-tejidos-naturales.html\">guía de tecidos naturais</a>."),
+        p3=("En <a href=\"/balance-feria-habitat-2026\">Feria Hábitat València 2026</a> estuve con sus novedades. Y si un cliente te pregunta por las arrugas de una funda, te servirá la <a href=\"/guia-tejidos-naturales\">guía de tejidos naturales</a>.",
+            "Na <a href=\"/balance-feria-habitat-2026\">Feira Hábitat València 2026</a> estiven coas súas novidades. E se un cliente che pregunta polas engurras dunha funda, serviráche a <a href=\"/guia-tejidos-naturales\">guía de tecidos naturais</a>."),
     ),
     dict(
         slug="sweetbedding-galicia",
@@ -121,8 +121,8 @@ BRANDS = [
             "SweetBedding é un fabricante suízo de descanso: colchóns artesanais de deseño anatómico en tres coleccións, máis somieres e almofadas."),
         p2=("Los colchones van de 80 a 200 cm de ancho, en largos de 190 y 200 cm. El programa se completa con somieres articulados de motor silencioso, bases tapizadas y almohadas.",
             "Os colchóns van de 80 a 200 cm de ancho, en longos de 190 e 200 cm. O programa complétase con somieres articulados de motor silencioso, bases tapizadas e almofadas."),
-        p3=("Las tres colecciones, modelo a modelo, están en la <a href=\"/novedad-sweetbedding.html\">ficha de SweetBedding</a>.",
-            "As tres coleccións, modelo a modelo, están na <a href=\"/novedad-sweetbedding.html\">ficha de SweetBedding</a>."),
+        p3=("Las tres colecciones, modelo a modelo, están en la <a href=\"/novedad-sweetbedding\">ficha de SweetBedding</a>.",
+            "As tres coleccións, modelo a modelo, están na <a href=\"/novedad-sweetbedding\">ficha de SweetBedding</a>."),
     ),
     dict(
         slug="tapizados-mayor-galicia",
@@ -219,9 +219,9 @@ footer a{color:#8A7F74}
 """
 
 ARTICLES = [
-    ("normativa-mueble.html", "Normativa del mueble 2026-2030: residuos, ecodiseño y químicos", "Normativa do moble 2026-2030: residuos, ecodeseño e químicos"),
-    ("guia-tejidos-naturales.html", "Por qué se arrugan los tejidos naturales (lino, algodón, viscosa)", "Por que se engurran os tecidos naturais (liño, algodón, viscosa)"),
-    ("balance-feria-habitat-2026.html", "Balance de Feria Hábitat València 2026", "Balance da Feira Hábitat València 2026"),
+    ("normativa-mueble", "Normativa del mueble 2026-2030: residuos, ecodiseño y químicos", "Normativa do moble 2026-2030: residuos, ecodeseño e químicos"),
+    ("guia-tejidos-naturales", "Por qué se arrugan los tejidos naturales (lino, algodón, viscosa)", "Por que se engurran os tecidos naturais (liño, algodón, viscosa)"),
+    ("balance-feria-habitat-2026", "Balance de Feria Hábitat València 2026", "Balance da Feira Hábitat València 2026"),
 ]
 
 
@@ -258,7 +258,7 @@ def gallery(b):
 
 def page(b):
     name, (cat_es, cat_gl) = b["name"], b["cat"]
-    url = f"{SITE}/{b['slug']}.html"
+    url = f"{SITE}/{b['slug']}"
     title_es = f"{name} en Galicia: {cat_es} | MCS"
     title_gl = f"{name} en Galicia: {cat_gl} | MCS"
     # Zona: por defecto las cuatro provincias; una marca puede limitarla con zona=(es, gl).
@@ -286,8 +286,8 @@ def page(b):
     if b["folder"] or b.get("catalogs"):
         main_btn = f'<a class="btn dark" href="/#marca-{b["id"]}" data-gl="Catálogos de {e(name)}">Catálogos de {e(name)}</a>'
     else:  # marca sin catálogos en la portada: el botón lleva a su ficha
-        main_btn = f'<a class="btn dark" href="/novedad-sweetbedding.html" data-gl="Ver as coleccións">Ver las colecciones</a>'
-    others = "".join(f'      <li><a href="/{o["slug"]}.html">{e(o["name"])}</a></li>\n' for o in BRANDS if o is not b)
+        main_btn = f'<a class="btn dark" href="/novedad-sweetbedding" data-gl="Ver as coleccións">Ver las colecciones</a>'
+    others = "".join(f'      <li><a href="/{o["slug"]}">{e(o["name"])}</a></li>\n' for o in BRANDS if o is not b)
     rel = "".join(f'      <li><a href="/{u}" data-gl="{e(gl)}">{e(es)}</a></li>\n' for u, es, gl in ARTICLES)
     lw, lh = img_size(os.path.join(ROOT, b["logo"])) if b["logo"] else (0, 0)
     logo = f'    <img class="brandlogo" src="./{b["logo"]}" alt="Logotipo de {e(name)}" width="{lw}" height="{lh}" loading="lazy">\n' if b["logo"] else ""
@@ -384,7 +384,7 @@ def page(b):
 </main>
 
 <footer class="wrap">
-  <p>MCS Representaciones · Galicia · <a href="/catalogo.html" data-gl="Catálogo de fotos">Catálogo de fotos</a> · <a href="/#contacto">Contacto</a></p>
+  <p>MCS Representaciones · Galicia · <a href="/catalogo" data-gl="Catálogo de fotos">Catálogo de fotos</a> · <a href="/#contacto">Contacto</a></p>
 </footer>
 
 <script>

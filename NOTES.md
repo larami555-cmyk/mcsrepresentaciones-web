@@ -308,7 +308,7 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 
 ## Segunda tanda SEO (6 diciembre 2026)
 
-- **URL única con `.html`:** Netlify reescribía al publicar los enlaces `x.html` a `x` (post-procesado "Pretty URLs"), y las dos direcciones daban 200 (contenido duplicado frente al canonical `.html`). Desactivado en `netlify.toml` (`[build.processing.html] pretty_urls = false`) y 301 de `/x` y `/gl/x` a `.html` en `_redirects` (antes de la regla `/gl/*`). Página nueva indexable: añadir también su 301.
+- **(SUSTITUIDO el 20/12/2026: ahora la dirección oficial va SIN `.html`, ver «Direcciones sin .html»)** URL única con `.html`: Netlify reescribía al publicar los enlaces `x.html` a `x` (post-procesado "Pretty URLs"), y las dos direcciones daban 200 (contenido duplicado frente al canonical `.html`). Desactivado en `netlify.toml` (`[build.processing.html] pretty_urls = false`) y 301 de `/x` y `/gl/x` a `.html` en `_redirects` (antes de la regla `/gl/*`). Página nueva indexable: añadir también su 301.
 - **Títulos ≤ 60 caracteres:** páginas de marca con formato `Marca en Galicia: categoría | MCS` (en `build_brand_pages.py`); artículos y catálogo acortados (también su `document.title` gallego, que usa `build-static.mjs`).
 - Descripciones de marca terminadas en "catálogos, tarifas y visitas" (≤ 160). Descripciones de normativa y SweetBedding ampliadas.
 - `Brand` con `logo` en el JSON-LD de las páginas de marca; logotipo de marca con `width/height`. Catálogo con `CollectionPage` + `BreadcrumbList`.
@@ -343,3 +343,12 @@ Para quitarlo antes de tiempo: borrar la línea `<script src="/navidad.js" defer
 - **Novedad** `ayuda-co300c-2027` la primera de `mcsNovedades` (portada nativa `cover:1`). Retirarla cuando cierre el plazo (un mes desde el 4/01/2027).
 - **Campaña Brevo** `novedades-2027`: reúne CO300C, test de marcas, Colección 2027 (fotos y vídeos desde el móvil), Bidea y catálogos Treku, y agenda de ferias. Correo `email/novedades-2027.html` (imágenes en `images/email/`), panel `enviar-campana-novedades.html` (noindex en `netlify.toml`), entrada en `netlify/functions/campana.js`.
 - Porcentajes con espacio duro (`80 %`) en títulos para que no se parta la cifra del símbolo.
+
+## Direcciones sin .html (20/12/2026)
+
+Decisión de MCarmen tras ver duplicados en Search Console. **Dirección oficial: `https://mcsrepresentaciones.es/<página>`, sin `.html` y sin www** (gallego: `/gl/<página>`).
+- Netlify sirve `/<página>` desde el archivo `<página>.html`; los archivos del repo siguen llamándose `.html`.
+- `_redirects`: 301 forzado de `/<página>.html` y `/gl/<página>.html` a la oficial (las páginas sin traducir llevan desde `/gl/...html` a la castellana), de `/index.html` a `/`, y de `http://`, `http://www.` y `https://www.` a `https://mcsrepresentaciones.es/`. Páginas cerradas (feria, suscribirse-feria) van directas a la oficial.
+- Canonical, `og:url`, hreflang, JSON-LD, sitemap, `llms.txt`, correos y enlaces internos usan la dirección sin `.html`. `build-static.mjs` (funciones `slug`/`esUrl`/`glUrl`/`inGl`) y `build_brand_pages.py` también.
+- Página nueva indexable: enlazarla sin `.html`, poner canonical sin `.html` y añadir sus dos líneas `/<página>.html` y `/gl/<página>.html` en `_redirects`.
+- No tocadas (internas, noindex): tarifas, calculadora, drapsaten, subir-fotos, enviar-campana-*, suscripcion-confirmada, crm, email/.
