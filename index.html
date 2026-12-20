@@ -43,11 +43,11 @@
 .mcs-fill{flex-direction:column;justify-content:center}
 @media (min-width:768px) and (max-width:1023px){.mcs-fill.md-on,#marcas .grid.lg\:grid-cols-3>div.mcs-fill.md-on{display:flex}}
 @media (min-width:1024px){.mcs-fill.lg-on,#marcas .grid.lg\:grid-cols-3>div.mcs-fill.lg-on{display:flex}.mcs-fill.lg-span2{grid-column:span 2}}
-/* En Marcas, el texto de la ficha queda centrado a la altura de la foto de la marca vecina */
+/* En Marcas, las fichas complementarias arrancan a la altura del enlace de la marca vecina. */
 @supports (grid-template-rows:subgrid){
 @media (min-width:768px) and (max-width:1023px){#marcas .grid.lg\:grid-cols-3>div.mcs-fill.md-on{display:grid}}
 @media (min-width:1024px){#marcas .grid.lg\:grid-cols-3>div.mcs-fill.lg-on{display:grid}}
-#marcas .mcs-fill-in{grid-row:4;align-self:start;padding-top:48px}
+#marcas .mcs-fill-in{grid-row:3 / span 3;align-self:start;padding-top:16px}
 }
 .mcs-fill-h{font-size:26px;line-height:1.15}
 .mcs-fill-btn{display:inline-block;align-self:flex-start;margin-top:24px;padding-left:24px;padding-right:24px}
