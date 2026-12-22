@@ -354,5 +354,5 @@ Decisión de MCarmen tras ver duplicados en Search Console. **Dirección oficial
 - No tocadas (internas, noindex): tarifas, calculadora, drapsaten, subir-fotos, enviar-campana-*, suscripcion-confirmada, crm, email/.
 
 ## Casa Decor 2027 (22/12/2026)
-- Página `casa-decor-2027.html` (dirección oficial `/casa-decor-2027`, ES/GL, en `GL_PAGES`, sitemap, 301 desde `.html` en ES y GL, `llms.txt`). Texto de MCarmen; fuente Cocina Integral citada sin enlace (enlace solo a la web oficial de Casa Decor). Sin fotos del artículo original: solo imagen tipográfica `images/og-casa-decor-2027.jpg`.
+- Página `casa-decor-2027.html` (dirección oficial `/casa-decor-2027`, ES/GL, en `GL_PAGES`, sitemap, 301 desde `.html` en ES y GL, `llms.txt`). Texto de MCarmen; fuente Cocina Integral citada sin enlace (enlace solo a la web oficial de Casa Decor). Fotos del edificio (fachada y portal) enviadas por MCarmen en `images/casa-decor/`; imagen para compartir tipográfica `images/og-casa-decor-2027.jpg`.
 - Novedad `casa-decor-2027` la primera de `mcsNovedades`. WhatsApp: `/whatsapp-casa-decor` y `/whatsapp-casa-decor-gl`. Enlazada desde la Agenda de ferias.
