@@ -373,3 +373,9 @@ Decisión de MCarmen tras ver duplicados en Search Console. **Dirección oficial
 - Lista de marcas desde el 10/01: Treku, Baixmoduls, Tobisa, Karibian Descanso, SweetBedding, Tapizados Mayor, KingSofá y Llogran Tapizados (8). Revisar textos que digan «7 marcas».
 - Redes sociales: el cambio también se hace allí, solo a partir del 10/01 (lo hace MCarmen; preparar textos).
 - Las páginas programadas antes (Casa Decor, 7/01) nombran a Essenzia: cambiarlas el 10/01 con el resto.
+
+## Búsquedas comerciales (22/12/2026)
+- Fichas de marca: título, descripción y H1 apuntan a «Representante de <marca> en Galicia» (también en `build_brand_pages.py`).
+- Páginas nuevas (ES/GL, con FAQPage en el JSON-LD): `/agente-comercial-muebles-a-coruna` (provincia de A Coruña, base en Cambre; sin Tapizados Mayor) y `/representante-fabricantes-muebles` (captación de fabricantes). Enlazadas desde el bloque de especialidades de la portada y desde las tres páginas de representante. Se generan con un script fuera del repo: editar el HTML directamente.
+- **Cambio de marcas pendiente**: estas dos páginas nombran a Essenzia Dormire; al hacer el cambio, quitarla, añadir Llogran (toda Galicia) y Karibian solo donde toque (no en A Coruña).
+- Auditoría OpenSEO (22/12/2026) corregida: descripciones en aviso legal y privacidad; descripciones recortadas a ≤160 (agenda, Bidea, Casa Decor, Intergift, interiorismo); título de asesoramiento ≤60; títulos en gallego de las fichas de marca distintos del castellano («<Marca> en Galicia: representante comercial | MCS») y de Casa Decor. `/gl/aviso-legal` y `/gl/privacidad` apuntan con canonical a la versión castellana a propósito (no están traducidas).
