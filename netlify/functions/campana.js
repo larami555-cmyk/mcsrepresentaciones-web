@@ -32,6 +32,12 @@ const CAMPANAS = {
     subject: 'Hasta un 80 % para renovar tu exposición y más novedades de 2027',
     previewText: 'Ayuda CO300C, test de marcas, Colección 2027, Bidea de Treku y las ferias del año.',
     file: '/email/novedades-2027.html'
+  },
+  'casa-decor-2027': {
+    name: 'Casa Decor 2027 - Santa Catalina 6',
+    subject: 'Casa Decor 2027 ya tiene sede: Santa Catalina 6, en Madrid',
+    previewText: 'Del 8 de abril al 23 de mayo en un edificio de 1851 junto al Congreso. Concepto: «Un lienzo infinito».',
+    file: '/email/casa-decor-2027.html'
   }
 };
 const SENDER = { name: 'MCS Representaciones', email: 'novedades@mcsrepresentaciones.es' };
