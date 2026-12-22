@@ -261,7 +261,7 @@ def page(b):
     url = f"{SITE}/{b['slug']}"
     # Búsqueda objetivo: «Representante de <marca> en Galicia»
     title_es = f"Representante de {name} en Galicia | MCS"
-    title_gl = f"Representante de {name} en Galicia | MCS"
+    title_gl = f"{name} en Galicia: representante comercial | MCS"  # distinto del castellano (evita títulos duplicados)
     # Zona: por defecto las cuatro provincias; una marca puede limitarla con zona=(es, gl).
     zona = b.get("zona")
     z_es, z_gl = zona if zona else ("A Coruña, Lugo, Ourense y Pontevedra", "da Coruña, Lugo, Ourense e Pontevedra")
