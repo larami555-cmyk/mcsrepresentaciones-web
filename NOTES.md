@@ -352,3 +352,7 @@ Decisión de MCarmen tras ver duplicados en Search Console. **Dirección oficial
 - Canonical, `og:url`, hreflang, JSON-LD, sitemap, `llms.txt`, correos y enlaces internos usan la dirección sin `.html`. `build-static.mjs` (funciones `slug`/`esUrl`/`glUrl`/`inGl`) y `build_brand_pages.py` también.
 - Página nueva indexable: enlazarla sin `.html`, poner canonical sin `.html` y añadir sus dos líneas `/<página>.html` y `/gl/<página>.html` en `_redirects`.
 - No tocadas (internas, noindex): tarifas, calculadora, drapsaten, subir-fotos, enviar-campana-*, suscripcion-confirmada, crm, email/.
+
+## Casa Decor 2027 (22/12/2026)
+- Página `casa-decor-2027.html` (dirección oficial `/casa-decor-2027`, ES/GL, en `GL_PAGES`, sitemap, 301 desde `.html` en ES y GL, `llms.txt`). Texto de MCarmen; fuente Cocina Integral citada sin enlace (enlace solo a la web oficial de Casa Decor). Sin fotos del artículo original: solo imagen tipográfica `images/og-casa-decor-2027.jpg`.
+- Novedad `casa-decor-2027` la primera de `mcsNovedades`. WhatsApp: `/whatsapp-casa-decor` y `/whatsapp-casa-decor-gl`. Enlazada desde la Agenda de ferias.
