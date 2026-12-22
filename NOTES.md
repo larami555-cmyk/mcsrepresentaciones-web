@@ -360,3 +360,16 @@ Decisión de MCarmen tras ver duplicados en Search Console. **Dirección oficial
   - `netlify/edge-functions/publicar-en-fecha.js`: antes de la fecha la página da 404 (ES/GL, con y sin .html) y quita sus menciones de `sitemap.xml`, `llms.txt` y la Agenda. Después no hace nada. Se puede borrar (con su lista) cuando pase la fecha.
   - Portada: la novedad lleva `desde:"2027-01-07T00:00:00+01:00"` y `mcsNovedades` se filtra por esa fecha en el navegador (el HTML estático del build no la incluye hasta el siguiente despliegue).
   - Campaña Brevo `casa-decor-2027`: `netlify/functions/campana-programada.js`, función programada (`netlify.toml`, cron `0 8-12 7 1 *` UTC = 9-13 h Madrid del 7/01) que la envía sola; si ya está enviada (por ahí o desde el panel `enviar-campana-casa-decor.html`) no repite. Correo `email/casa-decor-2027.html`.
+
+## Intergift 2027 (22/12/2026, visible el 11/01/2027)
+- Página `/intergift-2027` (ES/GL), fotos de MCarmen en `images/intergift/`, imagen para compartir `images/og-intergift-2027.jpg`, novedad con `desde` 11/01, sitemap, 301, `llms.txt`, enlace desde la Agenda. Oculta hasta el 11/01 con la misma edge function (`publicar-en-fecha.js`, lista `PROGRAMADAS`).
+- Campaña Brevo `intergift-2027` (correo `email/intergift-2027.html`, panel `enviar-campana-intergift.html`): sale sola el 11/01 a las 9:00 con `campana-programada.js` (ahora admite varias campañas; cron `0 8-12 7,11 1 *`).
+- Lista de marcas de esta página ya con el cambio del 10/01 (ver abajo).
+
+## DECISIÓN: cambio de marcas a partir del 10/01/2027 (pedido por MCarmen el 22/12/2026)
+- **Essenzia Dormire sale**: desde el 10/01/2027 hay que **eliminar todas las fotos y menciones** de Essenzia Dormire en la web y en todos los sitios (página de marca, portada, test, catálogo, fichas, FAQ, schema, llms.txt, correos, artículos, calculadora, etc.). Antes de esa fecha NO se toca.
+- **Entra Karibian Descanso** en su lugar, **solo para Ourense y Pontevedra** (como Tapizados Mayor: no recomendarla ni ofrecerla en A Coruña ni Lugo).
+- **Entra también Llogran Tapizados** (zona por confirmar con MCarmen).
+- Lista de marcas desde el 10/01: Treku, Baixmoduls, Tobisa, Karibian Descanso, SweetBedding, Tapizados Mayor, KingSofá y Llogran Tapizados (8). Revisar textos que digan «7 marcas».
+- Redes sociales: el cambio también se hace allí, solo a partir del 10/01 (lo hace MCarmen; preparar textos).
+- Las páginas programadas antes (Casa Decor, 7/01) nombran a Essenzia: cambiarlas el 10/01 con el resto.

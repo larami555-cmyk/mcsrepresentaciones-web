@@ -3,6 +3,7 @@
 // Desde la fecha no hace nada (la web se sirve tal cual). Se puede borrar cuando haya pasado.
 const PROGRAMADAS = [
   { slug: "casa-decor-2027", desde: "2027-01-07T00:00:00+01:00" },
+  { slug: "intergift-2027", desde: "2027-01-11T00:00:00+01:00" },
 ];
 
 const pendientes = () => PROGRAMADAS.filter((n) => Date.now() < Date.parse(n.desde));
@@ -38,6 +39,7 @@ export default async (req, context) => {
 export const config = {
   path: [
     "/casa-decor-2027", "/casa-decor-2027.html", "/gl/casa-decor-2027", "/gl/casa-decor-2027.html",
+    "/intergift-2027", "/intergift-2027.html", "/gl/intergift-2027", "/gl/intergift-2027.html",
     "/sitemap.xml", "/llms.txt", "/agenda-ferias-2027", "/gl/agenda-ferias-2027",
   ],
 };

@@ -186,6 +186,7 @@ const GL_PAGES = [
   "bidea-treku.html",
   "ayuda-co300c-2027.html",
   "casa-decor-2027.html",
+  "intergift-2027.html",
   "representante-muebles-galicia.html", "representante-sofas-galicia.html", "representante-colchones-galicia.html",
   "interiorismo-contract-galicia.html", "asesoramiento-comercial-tiendas-muebles-galicia.html",
 ];

@@ -38,6 +38,12 @@ const CAMPANAS = {
     subject: 'Casa Decor 2027 ya tiene sede: Santa Catalina 6, en Madrid',
     previewText: 'Del 8 de abril al 23 de mayo en un edificio de 1851 junto al Congreso. Concepto: «Un lienzo infinito».',
     file: '/email/casa-decor-2027.html'
+  },
+  'intergift-2027': {
+    name: 'Intergift 2027 - Soluciones para el Interiorismo',
+    subject: 'Intergift 2027 estrena un espacio de soluciones para interiorismo',
+    previewText: 'Del 3 al 6 de febrero en IFEMA Madrid, con un espacio nuevo de materiales, pavimentos y revestimientos.',
+    file: '/email/intergift-2027.html'
   }
 };
 const SENDER = { name: 'MCS Representaciones', email: 'novedades@mcsrepresentaciones.es' };
