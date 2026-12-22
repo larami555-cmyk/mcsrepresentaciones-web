@@ -11,6 +11,10 @@
 [functions]
   node_bundler = "esbuild"
 
+# Envío automático de la campaña de Casa Decor: 7 de enero, cada hora de 9:00 a 13:00 de Madrid (08-12 UTC).
+[functions."campana-programada"]
+  schedule = "0 8-12 7 1 *"
+
 [[headers]]
   for = "/crm/*"
   [headers.values]
@@ -78,6 +82,11 @@
 
 [[headers]]
   for = "/enviar-campana-novedades.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/enviar-campana-casa-decor.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
