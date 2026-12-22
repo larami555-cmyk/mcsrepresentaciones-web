@@ -188,6 +188,7 @@ const GL_PAGES = [
   "casa-decor-2027.html",
   "intergift-2027.html",
   "representante-muebles-galicia.html", "representante-sofas-galicia.html", "representante-colchones-galicia.html",
+  "agente-comercial-muebles-a-coruna.html", "representante-fabricantes-muebles.html",
   "interiorismo-contract-galicia.html", "asesoramiento-comercial-tiendas-muebles-galicia.html",
 ];
 const GL_INDEX = {

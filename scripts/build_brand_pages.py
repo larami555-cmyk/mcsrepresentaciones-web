@@ -259,8 +259,9 @@ def gallery(b):
 def page(b):
     name, (cat_es, cat_gl) = b["name"], b["cat"]
     url = f"{SITE}/{b['slug']}"
-    title_es = f"{name} en Galicia: {cat_es} | MCS"
-    title_gl = f"{name} en Galicia: {cat_gl} | MCS"
+    # Búsqueda objetivo: «Representante de <marca> en Galicia»
+    title_es = f"Representante de {name} en Galicia | MCS"
+    title_gl = f"Representante de {name} en Galicia | MCS"
     # Zona: por defecto las cuatro provincias; una marca puede limitarla con zona=(es, gl).
     zona = b.get("zona")
     z_es, z_gl = zona if zona else ("A Coruña, Lugo, Ourense y Pontevedra", "da Coruña, Lugo, Ourense e Pontevedra")
@@ -270,8 +271,8 @@ def page(b):
     prov_gl = f"nas provincias de {zona[1]}" if zona else "nas catro provincias galegas"
     donde_es = f"en {zona[0].replace(' y ', ' o ')}" if zona else "en Galicia"
     donde_gl = f"en {zona[1].replace(' e ', ' ou ')}" if zona else "en Galicia"
-    desc = f"Agente comercial de {name} en Galicia. {cat_es[0].upper() + cat_es[1:]} para tiendas de {z_es}: catálogos, tarifas y visitas."
-    desc_gl = f"Axente comercial de {name} en Galicia. {cat_gl[0].upper() + cat_gl[1:]} para tendas {z_gl}: catálogos, tarifas e visitas."
+    desc = f"Representante de {name} en Galicia. {cat_es[0].upper() + cat_es[1:]} para tiendas de {z_es}: catálogos, tarifas y visitas."
+    desc_gl = f"Representante de {name} en Galicia. {cat_gl[0].upper() + cat_gl[1:]} para tendas {z_gl}: catálogos, tarifas e visitas."
     pw, ph = img_size(os.path.join(ROOT, b["photo"]))
     wa_es = WA + urllib.parse.quote(f"Hola MCarmen, tengo una tienda {donde_es} y me interesa {name}.")
     wa_gl_text = f"Ola MCarmen, teño unha tenda {donde_gl} e interésame {name}."
@@ -330,7 +331,7 @@ def page(b):
       <nav class="crumbs" aria-label="Migas de pan"><a href="/" data-gl="Inicio">Inicio</a> › <a href="/#marcas">Marcas</a> › {e(name)}</nav>
     </div>
     {bi("div", "Marca representada · " + b["tag"][0], "Marca representada · " + b["tag"][1], "eyebrow")}
-    <h1 data-gl="{e(name)} en Galicia:&lt;br&gt;&lt;em&gt;{e(cat_gl)}&lt;/em&gt; para tendas">{e(name)} en Galicia:<br><em>{e(cat_es)}</em> para tiendas</h1>
+    <h1 data-gl="Representante de {e(name)} en Galicia:&lt;br&gt;&lt;em&gt;{e(cat_gl)}&lt;/em&gt; para tendas">Representante de {e(name)} en Galicia:<br><em>{e(cat_es)}</em> para tiendas</h1>
     {bi("p", b["intro"][0], b["intro"][1], "intro")}
   </div>
 </header>
