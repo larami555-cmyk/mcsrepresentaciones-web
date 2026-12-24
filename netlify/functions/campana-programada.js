@@ -9,12 +9,9 @@ const PROGRAMADAS = [
     name: 'Casa Decor 2027 - Santa Catalina 6',
     subject: 'Casa Decor 2027 ya tiene sede: Santa Catalina 6, en Madrid',
     previewText: 'Del 8 de abril al 23 de mayo en un edificio de 1851 junto al Congreso. Concepto: «Un lienzo infinito».',
-    file: '/email/casa-decor-2027.html' },
-  { desde: '2027-01-11T09:00:00+01:00', hasta: '2027-01-12T00:00:00+01:00',
-    name: 'Intergift 2027 - Soluciones para el Interiorismo',
-    subject: 'Intergift 2027 estrena un espacio de soluciones para interiorismo',
-    previewText: 'Del 3 al 6 de febrero en IFEMA Madrid, con un espacio nuevo de materiales, pavimentos y revestimientos.',
-    file: '/email/intergift-2027.html' }
+    file: '/email/casa-decor-2027.html' }
+  // Intergift 2027: aplazada (24/12/2026). MCarmen decidirá fecha, no antes del 1/02/2027.
+  // Para reactivarla, añadir aquí su entrada con la nueva fecha y el día en netlify.toml.
 ];
 
 async function brevo(path, method, key, body) {

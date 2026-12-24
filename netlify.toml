@@ -13,7 +13,7 @@
 
 # Envíos automáticos de campañas (lista en campana-programada.js): días 7 y 11 de enero, cada hora de 9:00 a 13:00 de Madrid (08-12 UTC).
 [functions."campana-programada"]
-  schedule = "0 8-12 7,11 1 *"
+  schedule = "0 8-12 7 1 *"
 
 [[headers]]
   for = "/crm/*"

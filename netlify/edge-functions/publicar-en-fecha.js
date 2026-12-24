@@ -3,7 +3,7 @@
 // Desde la fecha no hace nada (la web se sirve tal cual). Se puede borrar cuando haya pasado.
 const PROGRAMADAS = [
   { slug: "casa-decor-2027", desde: "2027-01-07T00:00:00+01:00" },
-  { slug: "intergift-2027", desde: "2027-01-11T00:00:00+01:00" },
+  { slug: "intergift-2027", desde: "2099-01-01T00:00:00+01:00" }, // aplazado sin fecha (24/12/2026); no antes del 1/02/2027
 ];
 
 const pendientes = () => PROGRAMADAS.filter((n) => Date.now() < Date.parse(n.desde));
