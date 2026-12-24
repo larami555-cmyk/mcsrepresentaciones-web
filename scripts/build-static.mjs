@@ -163,11 +163,18 @@ async function buildThumbs() {
     for (const tag of tags) {
       const src = tag.match(/\ssrc="([^"$]+)"/)?.[1];
       if (!src || /\/logo[^/]*$/.test(src)) continue;
-      const small = await mini(src.replace(/&amp;/g, "&"), src.includes("/catalogo/") ? 640 : 1100);
+      const isCat = src.includes("/catalogo/");
+      const [w1, w2] = isCat ? [400, 640] : [800, 1100];
+      const small = await mini(src.replace(/&amp;/g, "&"), w2);
       if (!small) continue;
       before += fs.statSync(path.join(ROOT, decodeURIComponent(src.replace(/&amp;/g, "&").replace(/^\.?\//, "")))).size;
       after += fs.statSync(path.join(ROOT, small)).size;
-      html = html.split(tag).join(tag.replace(`src="${src}"`, `src="${small}"`));
+      // En móvil, una copia más pequeña (srcset); el navegador elige según el ancho de pantalla.
+      const smaller = /\ssrcset=/.test(tag) ? null : await mini(src.replace(/&amp;/g, "&"), w1);
+      const set = smaller && smaller !== small
+        ? ` srcset="${smaller} ${w1}w, ${small} ${w2}w" sizes="${isCat ? "(max-width: 640px) 50vw, 33vw" : "(max-width: 900px) 100vw, 860px"}"`
+        : "";
+      html = html.split(tag).join(tag.replace(`src="${src}"`, `src="${small}"${set}`));
     }
     write(file, html);
   }
@@ -255,6 +262,14 @@ function toGalician(doc, file, title, desc, glSet) {
           it.item = toGl(it.item);
           it.name = i > 0 && i === all.length - 1 ? h1 || it.name : CRUMB_GL[it.name] || it.name;
         });
+      } else if (n["@type"] === "FAQPage") {
+        // Preguntas frecuentes: el texto en gallego sale de las mismas preguntas visibles (.faq: h3 o summary + p).
+        const qs = [...doc.querySelectorAll(".faq")].map((el) => [el.querySelector("h3, summary")?.textContent.trim(), el.querySelector("p")?.textContent.trim()]);
+        if (qs.length === (n.mainEntity || []).length && qs.every(([q, a]) => q && a)) {
+          n.inLanguage = "gl";
+          if (n["@id"]) n["@id"] = toGl(n["@id"]);
+          n.mainEntity.forEach((it, i) => { it.name = qs[i][0]; it.acceptedAnswer.text = qs[i][1]; });
+        }
       } else if (["WebPage", "Article", "CollectionPage", "Service"].includes(n["@type"])) {
         if (n["@type"] !== "Service") n.inLanguage = "gl";
         for (const k of ["@id", "url", "mainEntityOfPage"]) if (n[k]) n[k] = toGl(n[k]);
@@ -466,9 +481,38 @@ async function buildBrandSocialCards() {
   console.log("[static] 7 tarjetas sociales de marca 1200×630");
 }
 
+// ---------------------------------------------------------------- velocidad
+// 1) Fuentes: mientras carga Inter o Playfair se usa Arial/Times ajustada a sus medidas,
+//    para que el texto no «salte» al llegar la fuente (CLS). Medidas calculadas con fontTools.
+// 2) fonts.css va dentro de la página (una petición menos que bloquea el pintado).
+// 3) cookies.js con defer: ya espera al DOM por sí mismo.
+const FALLBACK_FONTS = "@font-face{font-family:'Inter Fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:106.43%;ascent-override:91.02%;descent-override:22.66%;line-gap-override:0%}"
+  + "@font-face{font-family:'Playfair Display Fallback';src:local('Times New Roman'),local('Times'),local('Liberation Serif'),local('Noto Serif');size-adjust:110.54%;ascent-override:97.88%;descent-override:22.71%;line-gap-override:0%}";
+function speedUp() {
+  const fontsCss = read("fonts/fonts.css").replace(/url\('\.\//g, "url('/fonts/");
+  const files = [
+    ...fs.readdirSync(ROOT).filter((f) => f.endsWith(".html")),
+    ...(fs.existsSync(path.join(ROOT, "gl")) ? fs.readdirSync(path.join(ROOT, "gl")).filter((f) => f.endsWith(".html")).map((f) => "gl/" + f) : []),
+  ];
+  let n = 0;
+  for (const file of files) {
+    let html = read(file);
+    if (!/<head[\s>]/i.test(html) || html.includes("Inter Fallback")) continue;
+    const orig = html;
+    html = html.replace(/(font-family\s*:\s*|font\s*:[^;'"{}<>]*?)(['"]?)(Inter|Playfair Display)\2(?=\s*,)/g, (m, pre, q, fam) => `${pre}${q}${fam}${q},${q}${fam} Fallback${q}`);
+    html = html.replace(/<link rel="stylesheet" href="\.?\/fonts\/fonts\.css">/, `<style>${fontsCss}</style>`);
+    html = html.replace(/<script src="(\.?\/cookies\.js)"><\/script>/, '<script src="$1" defer></script>');
+    if (html === orig) continue;
+    html = html.replace(/<\/title>/i, `</title>\n<style>${FALLBACK_FONTS}</style>`);
+    write(file, html);
+    n++;
+  }
+  console.log(`[static] velocidad: ${n} páginas con fuentes de reserva ajustadas, fuentes en línea y cookies.js diferido`);
+}
+
 // ---------------------------------------------------------------- ejecución
 let failed = false;
-for (const [name, step] of [["portada", buildIndex], ["catálogo", buildCatalog], ["fotos ligeras", buildThumbs], ["autoría y fechas", buildArticleBylines], ["tarjetas para compartir", buildBrandSocialCards], ["versión en gallego", buildGalician], ["módulo JS externo", externalizeHome]]) {
+for (const [name, step] of [["portada", buildIndex], ["catálogo", buildCatalog], ["fotos ligeras", buildThumbs], ["autoría y fechas", buildArticleBylines], ["tarjetas para compartir", buildBrandSocialCards], ["versión en gallego", buildGalician], ["velocidad", speedUp], ["módulo JS externo", externalizeHome]]) {
   try {
     await step();
   } catch (e) {

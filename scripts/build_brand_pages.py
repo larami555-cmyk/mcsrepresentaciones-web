@@ -46,6 +46,7 @@ def img_size(path):
 BRANDS = [
     dict(
         slug="treku-galicia",
+        buscar=("muebles Treku", "mobles Treku"),
         fit=("Mobiliario contemporáneo personalizable, con especial protagonismo de aparadores, muebles de televisión y estanterías de colecciones como Aura, Lauki y Bost. Encaja en tiendas de diseño y estudios de interiorismo que buscan piezas con identidad y distintas posibilidades de composición.",
              "Mobiliario contemporáneo personalizable, con especial protagonismo de aparadores, mobles de televisión e andeis de coleccións como Aura, Lauki e Bost. Encaixa en tendas de deseño e estudios de interiorismo que buscan pezas con identidade e distintas posibilidades de composición."), id="treku", folder="treku", name="Treku", photo="images/foto-treku.jpg",
         logo="images/logo-treku.png", web="https://www.treku.com",
@@ -62,6 +63,7 @@ BRANDS = [
     ),
     dict(
         slug="baixmoduls-galicia",
+        buscar=("muebles Baixmoduls", "mobles Baixmoduls"),
         fit=("Salones modernos, muebles de televisión, dormitorios de matrimonio y armarios, con variedad de medidas y acabados. Encaja en tiendas de muebles que trabajan por proyectos y necesitan coordinar varias estancias con una estética actual.",
              "Salóns modernos, mobles de televisión, dormitorios de matrimonio e armarios, con variedade de medidas e acabados. Encaixa en tendas de mobles que traballan por proxectos e precisan coordinar varias estancias cunha estética actual."), id="baixmoduls", folder="baixmoduls", name="Baixmoduls", photo="images/foto-baixmoduls.jpg",
         logo="images/logo-baixmoduls.jpeg", web="https://www.baixmoduls.com",
@@ -78,6 +80,7 @@ BRANDS = [
     ),
     dict(
         slug="tobisa-galicia",
+        buscar=("muebles Tobisa", "mobles Tobisa"),
         fit=("Mobiliario a medida y personalizado, con propuestas de dormitorios juveniles, armarios y vestidores. Encaja en tiendas que ofrecen asesoramiento y soluciones para aprovechar el espacio, además de estudios de decoración e interiorismo.",
              "Mobiliario á medida e personalizado, con propostas de dormitorios xuvenís, armarios e vestidores. Encaixa en tendas que ofrecen asesoramento e solucións para aproveitar o espazo, ademais de estudios de decoración e interiorismo."), id="tobisa", folder="tobisa", name="Tobisa", photo="images/foto-tobisa.jpg",
         logo="images/logo-tobisa.jpeg", web="https://www.tobisamuebles.com",
@@ -94,6 +97,7 @@ BRANDS = [
     ),
     dict(
         slug="essenzia-dormire-galicia",
+        buscar=("colchones Essenzia Dormire", "colchóns Essenzia Dormire"),
         fit=("Colchones y sistemas de descanso, con propuestas de muelles ensacados, espumaciones y diferentes niveles de firmeza. Encaja en colchonerías y tiendas de muebles con sección de descanso que quieren ofrecer una elección asesorada según las preferencias del cliente.",
              "Colchóns e sistemas de descanso, con propostas de molas ensacadas, espumacións e diferentes niveis de firmeza. Encaixa en colchoarías e tendas de mobles con sección de descanso que queren ofrecer unha elección asesorada segundo as preferencias do cliente."), id="essenzia", folder="essenzia", name="Essenzia Dormire", photo="images/foto-essenzia.jpg",
         logo="images/logo-essenzia.jpeg", web="https://www.essenziadormire.es",
@@ -110,6 +114,7 @@ BRANDS = [
     ),
     dict(
         slug="sweetbedding-galicia",
+        buscar=("colchones SweetBedding", "colchóns SweetBedding"),
         fit=("Colchones de núcleos perfilados y muelles ensacados, junto con complementos de descanso. Encaja en colchonerías que buscan diferenciar su oferta y explicar al cliente las características de los materiales y del soporte.",
              "Colchóns de núcleos perfilados e molas ensacadas, xunto con complementos de descanso. Encaixa en colchoarías que buscan diferenciar a súa oferta e explicarlle ao cliente as características dos materiais e do soporte."), id="sweetbedding", folder=None, catalogs=True, name="SweetBedding", photo="images/novedad-sweetbedding.jpg",
         logo="images/logo-sweetbedding.png", web="https://sweetbedding.es",
@@ -126,6 +131,7 @@ BRANDS = [
     ),
     dict(
         slug="tapizados-mayor-galicia",
+        buscar=("sofás Tapizados Mayor", "sofás Tapizados Mayor"),
         fit=("Sofás cama, sofás relax y composiciones modulares que combinan diseño, comodidad y funcionalidad. Encaja en tiendas especializadas en sofás y comercios de mobiliario que necesitan resolver tanto el uso diario del salón como una cama adicional.",
              "Sofás cama, sofás relax e composicións modulares que combinan deseño, comodidade e funcionalidade. Encaixa en tendas especializadas en sofás e comercios de mobiliario que precisan resolver tanto o uso diario do salón como unha cama adicional."), id="mayor", folder="tapizadosmayor", name="Tapizados Mayor", photo="images/foto-mayor.jpg",
         logo="images/logo-mayor.jpeg", web="https://www.mayortapizados.com",
@@ -144,6 +150,7 @@ BRANDS = [
     ),
     dict(
         slug="kingsofa-galicia",
+        buscar=("sofás KingSofá", "sofás KingSofá"),
         fit=("Sofás relax eléctricos, deslizantes y sillones relax, con propuestas que incorporan el sistema KingSofá Cardio System. Encaja en tiendas de tapicería y mobiliario que centran la venta en la prueba del producto, el confort y las distintas opciones de mecanismo.",
              "Sofás relax eléctricos, deslizantes e butacas relax, con propostas que incorporan o sistema KingSofá Cardio System. Encaixa en tendas de tapicería e mobiliario que centran a venda na proba do produto, o confort e as distintas opcións de mecanismo."), id="kingsofa", folder="kingsofa", name="KingSofá", photo="images/foto-kingsofa.webp",
         logo="images/logo-kingsofa.jpeg", web="https://www.kingsofayecla.com",
@@ -191,6 +198,13 @@ main{padding:48px 0 40px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-block;padding:13px 22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-decoration:none;border:1px solid #121212;color:#121212;background:transparent}
 .btn.dark{background:#121212;color:#fff}
+.faq{border-top:1px solid #EDE8E0;padding:14px 0;max-width:680px}
+.faq:last-child{border-bottom:1px solid #EDE8E0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#C1633D;font-weight:400;font-size:20px;line-height:1}
+.faq[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0}
 .cta{background:#181410;color:#EDE8E0;padding:32px 36px;margin-top:36px;border-radius:2px}
 .cta .eyebrow{color:#D9A56B;margin-bottom:12px}
 .cta p{font-size:15.5px;line-height:1.65;color:#EDE8E0;max-width:600px;margin-bottom:20px}
@@ -284,6 +298,22 @@ def page(b):
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Marcas", "item": SITE + "/#marcas"},
             {"@type": "ListItem", "position": 3, "name": f"{name} en Galicia", "item": url}]}]}
+    # «¿Dónde comprar <marca> en Galicia?»: solo atención a profesionales.
+    kw_es, kw_gl = b.get("buscar", (name, name))
+    faq = [
+        (f"¿Dónde comprar {kw_es} en Galicia?", f"Onde mercar {kw_gl} en Galicia?",
+         f"{name} se vende en Galicia a través de tiendas de muebles {prov_es.replace('en las', 'de las', 1)}. Soy su representante comercial y atiendo solo a profesionales: tiendas, interioristas y empresas de contract. Si eres particular, pregunta por {name} en tu tienda de muebles de confianza.",
+         f"{name} véndese en Galicia a través de tendas de mobles {prov_gl.replace('nas', 'das', 1)}. Son a súa representante comercial e atendo só a profesionais: tendas, interioristas e empresas de contract. Se es particular, pregunta por {name} na túa tenda de mobles de confianza."),
+        (f"¿Cómo puede mi tienda vender {name}?", f"Como pode a miña tenda vender {name}?",
+         f"Escríbeme por WhatsApp al 619 620 363. Concertamos una visita a tu exposición, te enseño los catálogos y te explico las condiciones para tiendas.",
+         f"Escríbeme por WhatsApp ao 619 620 363. Concertamos unha visita á túa exposición, amósoche os catálogos e explícoche as condicións para tendas."),
+        (f"¿Quién es el representante de {name} en Galicia?", f"Quen é a representante de {name} en Galicia?",
+         f"MCarmen Sánchez, de MCS Representaciones: agente comercial multicartera de mueble, tapizado y descanso, con base en Cambre (A Coruña).",
+         f"MCarmen Sánchez, de MCS Representaciones: axente comercial multicarteira de moble, tapizado e descanso, con base en Cambre (A Coruña)."),
+    ]
+    ld["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "es", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, _, a, _ in faq]})
+    faq_html = "\n".join(f'    <details class="faq">{bi("summary", q, qg)}{bi("p", a, ag)}</details>' for q, qg, a, ag in faq)
     if b["folder"] or b.get("catalogs"):
         main_btn = f'<a class="btn dark" href="/#marca-{b["id"]}" data-gl="Catálogos de {e(name)}">Catálogos de {e(name)}</a>'
     else:  # marca sin catálogos en la portada: el botón lleva a su ficha
@@ -362,6 +392,13 @@ def page(b):
         f"Chámome MCarmen Sánchez e son axente comercial multicarteira de moble, descanso e tapizado. Levo {name} {prov_gl} e traballo unicamente con tendas e profesionais.")}
     {bi("p", f"Trabajo cliente a cliente y en persona: veo tu exposición, comentamos qué hueco tiene {name} en ella y te dejo catálogos y tarifas actualizadas. Si hay una incidencia, tienes un número y una cara.",
         f"Traballo cliente a cliente e en persoa: vexo a túa exposición, comentamos que oco ten {name} nela e déixoche catálogos e tarifas actualizadas. Se hai unha incidencia, tes un número e unha cara.")}
+  </section>
+
+  <section class="section" id="donde-comprar">
+    {bi("h2", f"¿Dónde comprar {kw_es} en Galicia?", f"Onde mercar {kw_gl} en Galicia?")}
+    {bi("p", f"{name} llega a Galicia a través de las tiendas de muebles con las que trabajo {prov_es}. Atiendo solo a profesionales: tiendas, interioristas y empresas de contract que quieren incorporar {name} a su exposición o a sus proyectos.",
+        f"{name} chega a Galicia a través das tendas de mobles coas que traballo {prov_gl}. Atendo só a profesionais: tendas, interioristas e empresas de contract que queren incorporar {name} á súa exposición ou aos seus proxectos.")}
+{faq_html}
   </section>
 
   <div class="cta">
