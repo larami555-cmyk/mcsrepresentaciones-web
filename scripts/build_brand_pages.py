@@ -96,6 +96,29 @@ BRANDS = [
             "É a marca para o dormitorio xuvenil e o proxecto á medida: dormitorio, salón, o que se che ocorra. Proxectos que fidelizan o cliente da túa tenda."),
     ),
     dict(
+        slug="karibian-descanso-galicia",
+        buscar=("colchones Karibian", "colchóns Karibian"),
+        fit=("Colchones de muelles ensacados, híbridos y viscoelásticos, con distintas firmezas y sensaciones. Encaja en colchonerías y tiendas de muebles con sección de descanso que quieren una marca que solo se vende en tienda física.",
+             "Colchóns de molas ensacadas, híbridos e viscoelásticos, con distintas firmezas e sensacións. Encaixa en colchoarías e tendas de mobles con sección de descanso que queren unha marca que só se vende en tenda física."),
+        id="karibian", folder="", name="Karibian Descanso", photo="images/marcas/karibian/karibian-monarch.webp",
+        logo="", web="https://karibiandescanso.com",
+        cat=("colchones y descanso", "colchóns e descanso"),
+        tag=("Colchones · Yecla (Murcia)", "Colchóns · Yecla (Murcia)"),
+        zona=("Ourense y Pontevedra", "Ourense e Pontevedra"),
+        btn=("/#contacto", "Contactar", "Contactar"),
+        faq_extra=[("¿Se pueden comprar colchones Karibian por internet?", "Pódense mercar colchóns Karibian por internet?",
+                    "No. Karibian no permite la venta online de sus productos: sus colchones solo se venden en tiendas físicas.",
+                    "Non. Karibian non permite a venda en liña dos seus produtos: os seus colchóns só se venden en tendas físicas.")],
+        intro=("Soy la agente comercial de Karibian Descanso para las tiendas de muebles y colchonerías de Ourense y Pontevedra.",
+               "Son a axente comercial de Karibian Descanso para as tendas de mobles e colchoarías de Ourense e Pontevedra."),
+        p1=("Karibian Descanso fabrica colchones en Yecla (Murcia). Combina muelles ensacados, espumas viscoelásticas y tejidos técnicos, con una gama pensada para cada durmiente en materiales, firmezas y sensaciones.",
+            "Karibian Descanso fabrica colchóns en Yecla (Murcia). Combina molas ensacadas, espumas viscoelásticas e tecidos técnicos, cunha gama pensada para cada durmiente en materiais, firmezas e sensacións."),
+        p2=("Entre sus tecnologías están Hybrid Fusion, que une muelles ensacados y viscoelástica, y el tejido Cooler, que ayuda a mantener el colchón fresco durante la noche. Uno de sus modelos es el colchón Monarch.",
+            "Entre as súas tecnoloxías están Hybrid Fusion, que une molas ensacadas e viscoelástica, e o tecido Cooler, que axuda a manter o colchón fresco durante a noite. Un dos seus modelos é o colchón Monarch."),
+        p3=("Karibian no permite la venta online de sus productos: solo se venden en tiendas físicas. Para la tienda, eso significa no competir con la venta por internet.",
+            "Karibian non permite a venda en liña dos seus produtos: só se venden en tendas físicas. Para a tenda, iso significa non competir coa venda por internet."),
+    ),
+    dict(
         slug="essenzia-dormire-galicia",
         buscar=("colchones Essenzia Dormire", "colchóns Essenzia Dormire"),
         fit=("Colchones y sistemas de descanso, con propuestas de muelles ensacados, espumaciones y diferentes niveles de firmeza. Encaja en colchonerías y tiendas de muebles con sección de descanso que quieren ofrecer una elección asesorada según las preferencias del cliente.",
@@ -164,6 +187,26 @@ BRANDS = [
             "Traballo cos modelos Venus, Heaven, Viena, Munich, Ares-Denver, Golden, Eden, Ankara, Nature, Atenea e Perseo, ademais das butacas e da súa carta de teas."),
         p3=("También tienes los catálogos de carro —pata alta y al suelo— y la documentación del sistema Cardio System.",
             "Tamén tes os catálogos de carro —pata alta e ao chan— e a documentación do sistema Cardio System."),
+    ),
+    dict(
+        slug="llogran-tapizados-galicia",
+        buscar=("sofás Llogran", "sofás Llogran"),
+        fit=("Sofás chaiselongue, rinconeras y sofás con relax eléctrico, en distintas medidas y composiciones. Encaja en tiendas de muebles y de tapicería que buscan sofá de fabricación nacional con variedad de modelos.",
+             "Sofás chaiselongue, rinconeiras e sofás con relax eléctrico, en distintas medidas e composicións. Encaixa en tendas de mobles e de tapizaría que buscan sofá de fabricación nacional con variedade de modelos."),
+        id="llogran", folder="", name="Llogran Tapizados", photo="images/marcas/llogran/llogran-esperanza-maxi.webp",
+        logo="", web="https://www.tapizadosllogran.com",
+        cat=("sofás tapizados", "sofás tapizados"),
+        tag=("Sofás · Villa del Río (Córdoba)", "Sofás · Villa del Río (Córdoba)"),
+        btn=("/#contacto", "Contactar", "Contactar"),
+        photos=["images/marcas/llogran/llogran-esperanza-maxi.webp", "images/marcas/llogran/llogran-esperanza-rinconera.webp", "images/marcas/llogran/llogran-esperanza-chaiselongue.webp"],
+        intro=("Soy la agente comercial de Llogran Tapizados para las tiendas de muebles de A Coruña, Lugo, Ourense y Pontevedra.",
+               "Son a axente comercial de Llogran Tapizados para as tendas de mobles da Coruña, Lugo, Ourense e Pontevedra."),
+        p1=("Llogran Tapizados fabrica sofás en Villa del Río (Córdoba). Su catálogo reúne sofás, chaiselongues, rinconeras y modelos con relax eléctrico.",
+            "Llogran Tapizados fabrica sofás en Villa del Río (Córdoba). O seu catálogo reúne sofás, chaiselongues, rinconeiras e modelos con relax eléctrico."),
+        p2=("Los modelos tienen estructura de pino macizo y son desenfundables, y la mayoría llevan asientos deslizantes. Esperanza, por ejemplo, tiene versiones chaiselongue, rinconera y maxi, con 1 m de asiento.",
+            "Os modelos teñen estrutura de piñeiro macizo e son desenfundables, e a maioría levan asentos deslizantes. Esperanza, por exemplo, ten versións chaiselongue, rinconeira e maxi, con 1 m de asento."),
+        p3=("Otros modelos son Alejandra, Brisa, Julia o Giselle, y con relax eléctrico, Andrea, Mercurio, Tana o Venus.",
+            "Outros modelos son Alejandra, Brisa, Julia ou Giselle, e con relax eléctrico, Andrea, Mercurio, Tana ou Venus."),
     ),
 ]
 
@@ -251,6 +294,12 @@ def bi(tag, es, gl, cls="", raw=False):
 
 
 def gallery(b):
+    if b.get("photos"):
+        out = []
+        for n, src in enumerate(b["photos"], 1):
+            w, h = img_size(os.path.join(ROOT, src))
+            out.append(f'      <img src="/{e(src)}" alt="{e(b["name"])}: {e(b["cat"][0])}, foto {n}" width="{w}" height="{h}" loading="lazy" decoding="async">')
+        return '    <div class="gal">\n' + "\n".join(out) + "\n    </div>\n"
     if not b["folder"]:
         return ""
     items = []
@@ -300,10 +349,13 @@ def page(b):
             {"@type": "ListItem", "position": 3, "name": f"{name} en Galicia", "item": url}]}]}
     # «¿Dónde comprar <marca> en Galicia?»: solo atención a profesionales.
     kw_es, kw_gl = b.get("buscar", (name, name))
+    lead = (f"¿Dónde comprar {kw_es} en Galicia?", f"Onde mercar {kw_gl} en Galicia?",
+            f"{name} llega a Galicia a través de las tiendas de muebles con las que trabajo {prov_es}. Atiendo solo a profesionales: tiendas, interioristas y empresas de contract que quieren incorporar {name} a su exposición o a sus proyectos.",
+            f"{name} chega a Galicia a través das tendas de mobles coas que traballo {prov_gl}. Atendo só a profesionais: tendas, interioristas e empresas de contract que queren incorporar {name} á súa exposición ou aos seus proxectos.")
     faq = [
-        (f"¿Dónde comprar {kw_es} en Galicia?", f"Onde mercar {kw_gl} en Galicia?",
-         f"{name} se vende en Galicia a través de tiendas de muebles {prov_es.replace('en las', 'de las', 1)}. Soy su representante comercial y atiendo solo a profesionales: tiendas, interioristas y empresas de contract. Si eres particular, pregunta por {name} en tu tienda de muebles de confianza.",
-         f"{name} véndese en Galicia a través de tendas de mobles {prov_gl.replace('nas', 'das', 1)}. Son a súa representante comercial e atendo só a profesionais: tendas, interioristas e empresas de contract. Se es particular, pregunta por {name} na túa tenda de mobles de confianza."),
+        (f"¿Vendes {name} a particulares?", f"Vendes {name} a particulares?",
+         f"No. Trabajo solo con tiendas y profesionales. Si eres particular, pregunta por {name} en tu tienda de muebles de confianza.",
+         f"Non. Traballo só con tendas e profesionais. Se es particular, pregunta por {name} na túa tenda de mobles de confianza."),
         (f"¿Cómo puede mi tienda vender {name}?", f"Como pode a miña tenda vender {name}?",
          f"Escríbeme por WhatsApp al 619 620 363. Concertamos una visita a tu exposición, te enseño los catálogos y te explico las condiciones para tiendas.",
          f"Escríbeme por WhatsApp ao 619 620 363. Concertamos unha visita á túa exposición, amósoche os catálogos e explícoche as condicións para tendas."),
@@ -311,10 +363,13 @@ def page(b):
          f"MCarmen Sánchez, de MCS Representaciones: agente comercial multicartera de mueble, tapizado y descanso, con base en Cambre (A Coruña).",
          f"MCarmen Sánchez, de MCS Representaciones: axente comercial multicarteira de moble, tapizado e descanso, con base en Cambre (A Coruña)."),
     ]
+    faq.insert(1, b["faq_extra"][0]) if b.get("faq_extra") else None
     ld["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "es", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, _, a, _ in faq]})
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, _, a, _ in [lead] + faq]})
     faq_html = "\n".join(f'    <details class="faq">{bi("summary", q, qg)}{bi("p", a, ag)}</details>' for q, qg, a, ag in faq)
-    if b["folder"] or b.get("catalogs"):
+    if b.get("btn"):
+        main_btn = f'<a class="btn dark" href="{b["btn"][0]}" data-gl="{e(b["btn"][2])}">{e(b["btn"][1])}</a>'
+    elif b["folder"] or b.get("catalogs"):
         main_btn = f'<a class="btn dark" href="/#marca-{b["id"]}" data-gl="Catálogos de {e(name)}">Catálogos de {e(name)}</a>'
     else:  # marca sin catálogos en la portada: el botón lleva a su ficha
         main_btn = f'<a class="btn dark" href="/novedad-sweetbedding" data-gl="Ver as coleccións">Ver las colecciones</a>'
@@ -395,9 +450,8 @@ def page(b):
   </section>
 
   <section class="section" id="donde-comprar">
-    {bi("h2", f"¿Dónde comprar {kw_es} en Galicia?", f"Onde mercar {kw_gl} en Galicia?")}
-    {bi("p", f"{name} llega a Galicia a través de las tiendas de muebles con las que trabajo {prov_es}. Atiendo solo a profesionales: tiendas, interioristas y empresas de contract que quieren incorporar {name} a su exposición o a sus proyectos.",
-        f"{name} chega a Galicia a través das tendas de mobles coas que traballo {prov_gl}. Atendo só a profesionais: tendas, interioristas e empresas de contract que queren incorporar {name} á súa exposición ou aos seus proxectos.")}
+    <div class="faq-lead">{bi("h2", lead[0], lead[1])}
+    {bi("p", lead[2], lead[3])}</div>
 {faq_html}
   </section>
 

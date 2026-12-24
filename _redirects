@@ -51,6 +51,8 @@ https://www.mcsrepresentaciones.es/*                       https://mcsrepresenta
 /sweetbedding-galicia.html                                 /sweetbedding-galicia                                      301!
 /tapizados-mayor-galicia.html                              /tapizados-mayor-galicia                                   301!
 /tobisa-galicia.html                                       /tobisa-galicia                                            301!
+/karibian-descanso-galicia.html                           /karibian-descanso-galicia                                 301!
+/llogran-tapizados-galicia.html                           /llogran-tapizados-galicia                                 301!
 /treku-galicia.html                                        /treku-galicia                                             301!
 
 # Versión con .html -> dirección oficial sin .html (gallego). Las páginas sin traducir llevan a la castellana.
@@ -81,6 +83,8 @@ https://www.mcsrepresentaciones.es/*                       https://mcsrepresenta
 /gl/sweetbedding-galicia.html                              /gl/sweetbedding-galicia                                   301!
 /gl/tapizados-mayor-galicia.html                           /gl/tapizados-mayor-galicia                                301!
 /gl/tobisa-galicia.html                                    /gl/tobisa-galicia                                         301!
+/gl/karibian-descanso-galicia.html                        /gl/karibian-descanso-galicia                              301!
+/gl/llogran-tapizados-galicia.html                        /gl/llogran-tapizados-galicia                              301!
 /gl/treku-galicia.html                                     /gl/treku-galicia                                          301!
 
 # Versión en gallego: lo que no exista dentro de /gl/ (imágenes, fuentes, páginas sin traducir) se sirve desde la raíz

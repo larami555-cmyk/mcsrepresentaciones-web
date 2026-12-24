@@ -187,6 +187,7 @@ const GL_PAGES = [
   "catalogo.html",
   "treku-galicia.html", "baixmoduls-galicia.html", "tobisa-galicia.html", "essenzia-dormire-galicia.html",
   "sweetbedding-galicia.html", "tapizados-mayor-galicia.html", "kingsofa-galicia.html",
+  "karibian-descanso-galicia.html", "llogran-tapizados-galicia.html",
   "normativa-mueble.html", "guia-tejidos-naturales.html", "novedad-sweetbedding.html",
   "balance-feria-habitat-2026.html",
   "agenda-ferias-2027.html",
@@ -263,8 +264,8 @@ function toGalician(doc, file, title, desc, glSet) {
           it.name = i > 0 && i === all.length - 1 ? h1 || it.name : CRUMB_GL[it.name] || it.name;
         });
       } else if (n["@type"] === "FAQPage") {
-        // Preguntas frecuentes: el texto en gallego sale de las mismas preguntas visibles (.faq: h3 o summary + p).
-        const qs = [...doc.querySelectorAll(".faq")].map((el) => [el.querySelector("h3, summary")?.textContent.trim(), el.querySelector("p")?.textContent.trim()]);
+        // Preguntas frecuentes: el texto en gallego sale de las mismas preguntas visibles (.faq-lead/.faq: h2, h3 o summary + p).
+        const qs = [...doc.querySelectorAll(".faq-lead, .faq")].map((el) => [el.querySelector("h2, h3, summary")?.textContent.trim(), el.querySelector("p")?.textContent.trim()]);
         if (qs.length === (n.mainEntity || []).length && qs.every(([q, a]) => q && a)) {
           n.inLanguage = "gl";
           if (n["@id"]) n["@id"] = toGl(n["@id"]);
@@ -450,7 +451,9 @@ async function buildBrandSocialCards() {
     ["essenzia-dormire-galicia.html","Essenzia Dormire","Colchones y descanso"],
     ["sweetbedding-galicia.html","SweetBedding","Colchones y descanso"],
     ["tapizados-mayor-galicia.html","Tapizados Mayor","Sofás y tapicería"],
-    ["kingsofa-galicia.html","KingSofá","Sofás"]
+    ["kingsofa-galicia.html","KingSofá","Sofás"],
+    ["karibian-descanso-galicia.html","Karibian Descanso","Colchones y descanso"],
+    ["llogran-tapizados-galicia.html","Llogran Tapizados","Sofás"]
   ];
   const bg = "#F2EBDF";
   fs.mkdirSync(path.join(ROOT,"images/og-marcas"),{recursive:true});
@@ -478,7 +481,7 @@ async function buildBrandSocialCards() {
     write(file,dom.serialize());
     dom.window.close();
   }
-  console.log("[static] 7 tarjetas sociales de marca 1200×630");
+  console.log("[static] "+brands.length+" tarjetas sociales de marca 1200×630");
 }
 
 // ---------------------------------------------------------------- velocidad
