@@ -263,8 +263,8 @@ function toGalician(doc, file, title, desc, glSet) {
           it.name = i > 0 && i === all.length - 1 ? h1 || it.name : CRUMB_GL[it.name] || it.name;
         });
       } else if (n["@type"] === "FAQPage") {
-        // Preguntas frecuentes: el texto en gallego sale de las mismas preguntas visibles (.faq: h3 o summary + p).
-        const qs = [...doc.querySelectorAll(".faq")].map((el) => [el.querySelector("h3, summary")?.textContent.trim(), el.querySelector("p")?.textContent.trim()]);
+        // Preguntas frecuentes: el texto en gallego sale de las mismas preguntas visibles (.faq-lead/.faq: h2, h3 o summary + p).
+        const qs = [...doc.querySelectorAll(".faq-lead, .faq")].map((el) => [el.querySelector("h2, h3, summary")?.textContent.trim(), el.querySelector("p")?.textContent.trim()]);
         if (qs.length === (n.mainEntity || []).length && qs.every(([q, a]) => q && a)) {
           n.inLanguage = "gl";
           if (n["@id"]) n["@id"] = toGl(n["@id"]);

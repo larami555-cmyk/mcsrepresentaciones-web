@@ -251,6 +251,12 @@ def bi(tag, es, gl, cls="", raw=False):
 
 
 def gallery(b):
+    if b.get("photos"):
+        out = []
+        for n, src in enumerate(b["photos"], 1):
+            w, h = img_size(os.path.join(ROOT, src))
+            out.append(f'      <img src="/{e(src)}" alt="{e(b["name"])}: {e(b["cat"][0])}, foto {n}" width="{w}" height="{h}" loading="lazy" decoding="async">')
+        return '    <div class="gal">\n' + "\n".join(out) + "\n    </div>\n"
     if not b["folder"]:
         return ""
     items = []
@@ -300,10 +306,13 @@ def page(b):
             {"@type": "ListItem", "position": 3, "name": f"{name} en Galicia", "item": url}]}]}
     # «¿Dónde comprar <marca> en Galicia?»: solo atención a profesionales.
     kw_es, kw_gl = b.get("buscar", (name, name))
+    lead = (f"¿Dónde comprar {kw_es} en Galicia?", f"Onde mercar {kw_gl} en Galicia?",
+            f"{name} llega a Galicia a través de las tiendas de muebles con las que trabajo {prov_es}. Atiendo solo a profesionales: tiendas, interioristas y empresas de contract que quieren incorporar {name} a su exposición o a sus proyectos.",
+            f"{name} chega a Galicia a través das tendas de mobles coas que traballo {prov_gl}. Atendo só a profesionais: tendas, interioristas e empresas de contract que queren incorporar {name} á súa exposición ou aos seus proxectos.")
     faq = [
-        (f"¿Dónde comprar {kw_es} en Galicia?", f"Onde mercar {kw_gl} en Galicia?",
-         f"{name} se vende en Galicia a través de tiendas de muebles {prov_es.replace('en las', 'de las', 1)}. Soy su representante comercial y atiendo solo a profesionales: tiendas, interioristas y empresas de contract. Si eres particular, pregunta por {name} en tu tienda de muebles de confianza.",
-         f"{name} véndese en Galicia a través de tendas de mobles {prov_gl.replace('nas', 'das', 1)}. Son a súa representante comercial e atendo só a profesionais: tendas, interioristas e empresas de contract. Se es particular, pregunta por {name} na túa tenda de mobles de confianza."),
+        (f"¿Vendes {name} a particulares?", f"Vendes {name} a particulares?",
+         f"No. Trabajo solo con tiendas y profesionales. Si eres particular, pregunta por {name} en tu tienda de muebles de confianza.",
+         f"Non. Traballo só con tendas e profesionais. Se es particular, pregunta por {name} na túa tenda de mobles de confianza."),
         (f"¿Cómo puede mi tienda vender {name}?", f"Como pode a miña tenda vender {name}?",
          f"Escríbeme por WhatsApp al 619 620 363. Concertamos una visita a tu exposición, te enseño los catálogos y te explico las condiciones para tiendas.",
          f"Escríbeme por WhatsApp ao 619 620 363. Concertamos unha visita á túa exposición, amósoche os catálogos e explícoche as condicións para tendas."),
@@ -311,10 +320,13 @@ def page(b):
          f"MCarmen Sánchez, de MCS Representaciones: agente comercial multicartera de mueble, tapizado y descanso, con base en Cambre (A Coruña).",
          f"MCarmen Sánchez, de MCS Representaciones: axente comercial multicarteira de moble, tapizado e descanso, con base en Cambre (A Coruña)."),
     ]
+    faq.insert(1, b["faq_extra"][0]) if b.get("faq_extra") else None
     ld["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "es", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, _, a, _ in faq]})
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, _, a, _ in [lead] + faq]})
     faq_html = "\n".join(f'    <details class="faq">{bi("summary", q, qg)}{bi("p", a, ag)}</details>' for q, qg, a, ag in faq)
-    if b["folder"] or b.get("catalogs"):
+    if b.get("btn"):
+        main_btn = f'<a class="btn dark" href="{b["btn"][0]}" data-gl="{e(b["btn"][2])}">{e(b["btn"][1])}</a>'
+    elif b["folder"] or b.get("catalogs"):
         main_btn = f'<a class="btn dark" href="/#marca-{b["id"]}" data-gl="Catálogos de {e(name)}">Catálogos de {e(name)}</a>'
     else:  # marca sin catálogos en la portada: el botón lleva a su ficha
         main_btn = f'<a class="btn dark" href="/novedad-sweetbedding" data-gl="Ver as coleccións">Ver las colecciones</a>'
@@ -395,9 +407,8 @@ def page(b):
   </section>
 
   <section class="section" id="donde-comprar">
-    {bi("h2", f"¿Dónde comprar {kw_es} en Galicia?", f"Onde mercar {kw_gl} en Galicia?")}
-    {bi("p", f"{name} llega a Galicia a través de las tiendas de muebles con las que trabajo {prov_es}. Atiendo solo a profesionales: tiendas, interioristas y empresas de contract que quieren incorporar {name} a su exposición o a sus proyectos.",
-        f"{name} chega a Galicia a través das tendas de mobles coas que traballo {prov_gl}. Atendo só a profesionais: tendas, interioristas e empresas de contract que queren incorporar {name} á súa exposición ou aos seus proxectos.")}
+    <div class="faq-lead">{bi("h2", lead[0], lead[1])}
+    {bi("p", lead[2], lead[3])}</div>
 {faq_html}
   </section>
 
