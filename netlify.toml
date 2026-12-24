@@ -13,7 +13,7 @@
 
 # Envíos automáticos de campañas (lista en campana-programada.js): días 7 y 11 de enero, cada hora de 9:00 a 13:00 de Madrid (08-12 UTC).
 [functions."campana-programada"]
-  schedule = "0 8-12 7,11 1 *"
+  schedule = "0 8-12 7 1 *"
 
 [[headers]]
   for = "/crm/*"
@@ -125,3 +125,15 @@
   for = "/assets/mcs-home/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Velocidad: las fuentes no cambian nunca; las fotos, de vez en cuando (una semana en caché
+# y, pasado ese tiempo, el navegador la renueva sin hacer esperar).
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
