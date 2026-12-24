@@ -360,8 +360,8 @@ def page(b):
          f"Escríbeme por WhatsApp al 619 620 363. Concertamos una visita a tu exposición, te enseño los catálogos y te explico las condiciones para tiendas.",
          f"Escríbeme por WhatsApp ao 619 620 363. Concertamos unha visita á túa exposición, amósoche os catálogos e explícoche as condicións para tendas."),
         (f"¿Quién es el representante de {name} en Galicia?", f"Quen é a representante de {name} en Galicia?",
-         f"MCarmen Sánchez, de MCS Representaciones: agente comercial multicartera de mueble, tapizado y descanso, con base en Cambre (A Coruña).",
-         f"MCarmen Sánchez, de MCS Representaciones: axente comercial multicarteira de moble, tapizado e descanso, con base en Cambre (A Coruña)."),
+         f"MCarmen Sánchez, de MCS Representaciones: agente comercial multicartera de mueble, tapizado y descanso en Galicia.",
+         f"MCarmen Sánchez, de MCS Representaciones: axente comercial multicarteira de moble, tapizado e descanso en Galicia."),
     ]
     faq.insert(1, b["faq_extra"][0]) if b.get("faq_extra") else None
     ld["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "es", "mainEntity": [

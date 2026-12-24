@@ -2,7 +2,11 @@
 
 Rama `marcas/karibian-llogran-2027`. Fecha prevista: 10/01/2027, **pendiente de confirmar por MCarmen** (puede cambiar). No fusionar sin su aviso.
 
-## Sale: Essenzia Dormire
+## Salen: Essenzia Dormire y SweetBedding (decidido el 24/12/2026)
+
+SweetBedding también sale en enero, con el mismo tratamiento que Essenzia: eliminar todas sus fotos y menciones (ficha, portada, test, catálogo, novedad-sweetbedding, campañas, llms.txt, schema). Ojo: el reportaje de Intergift (visible el 11/01) nombra a SweetBedding en la lista de marcas.
+
+### Essenzia Dormire
 Eliminar todas las fotos y menciones (página de marca, portada, test, catálogo, FAQ, schema, llms.txt, correos, artículos incluida Casa Decor, calculadora interna). En la Agenda, la mención de Yecla como sede de Essenzia pasa a Karibian (también es de Yecla).
 
 ## Entra: Karibian Descanso — solo Ourense y Pontevedra
@@ -17,5 +21,7 @@ Eliminar todas las fotos y menciones (página de marca, portada, test, catálogo
 - Modelos del catálogo de MCarmen: Alejandra, Esperanza (chaiselongue, maxi de 1 m de asiento, rinconera, brazo siesta), Brisa, Manuela, Júpiter, Maserati, Vella, Andrea eléctrica, Mercurio eléctrica, Giselle (rinconera), Julia (rinconera y chaiselongue), Vogue, Avril, María K, Dana, Virgo, Tana eléctrica, Venus eléctrica, Sol, Marte, Tauro (rinconera). Estructura de pino macizo, desenfundables, asientos deslizantes en la mayoría.
 - **No publicar precios ni puntos**: los PDF de MCarmen llevan tarifa; no se suben al repositorio público.
 
-## Marcas desde el cambio (8)
-Treku, Baixmoduls, Tobisa, Karibian Descanso, SweetBedding, Tapizados Mayor, KingSofá y Llogran Tapizados. Revisar «7 marcas».
+## Marcas desde el cambio (7)
+Treku, Baixmoduls, Tobisa, Karibian Descanso, Tapizados Mayor, KingSofá y Llogran Tapizados (toda Galicia). Revisar listas de marcas.
+
+Ninguna página nombra Cambre (decisión de MCarmen, 24/12/2026).
